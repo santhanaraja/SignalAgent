@@ -42,6 +42,51 @@ the scaffold's conventions below are fixed.
 
 ## Rulings
 
+<a id="cr-2026-12-13-1"></a>
+### CR-2026-12-13-1 — Netlify mirror killed; 37addb5's "dead" was wrong
+
+| | |
+|---|---|
+| **Ruled** | 2026-12-13, in session |
+| **Status** | In force — GitHub link removed 2026-12-13; deleting the site in Netlify's dashboard, then the local `.netlify/` folder and the CLI login, is the operator's |
+| **Binds** | The serving surface: Render is the only host. `public/architecture.html` and `index.html` carry the correction |
+
+**Ruling:** kill the Netlify site. Nothing depends on it, `DASHBOARD_URL`
+points at Render, and it was serving a public page titled "Live" with
+data ten days old.
+
+**The record it corrects.** Commit `37addb5` (2026-07-05) deleted
+`netlify.toml` and said "Netlify hosting is dead". It was not. The
+actual history:
+
+- **What it was:** a git-connected static mirror of `public/` at
+  marketsignalagent.netlify.app. It had no `/api/*`, so every API call
+  from its pages returned 404.
+- **How it deployed:** a GitHub push webhook (id 596601882) and a
+  read-only "Netlify Deploy Key", both created 2026-02-17. Every push
+  was a Netlify production deploy, the bot's bake commits included.
+  Deleting `netlify.toml` changed nothing, because the site's own
+  settings still published `public/`. The proof is that it serves
+  `framework.json`, which did not exist until July.
+- **Live:** 2026-02-17 to 2026-12-03. The last deploy was commit
+  `2fcc5a9` (2026-12-03 15:35 UTC, signals timestamp 15:34:54 UTC).
+  After that, Netlify put the team on operational credits, which pause
+  production deploys. Its copy froze at that bake: the universe is
+  week 2026-11-27, while Render was serving week 2026-12-11.
+- **Retired:** 2026-12-13, when the webhook and deploy key were removed
+  from `santhanaraja/SignalAgent`. No push can deploy it again. The
+  frozen copy stays reachable until the site is deleted in Netlify's
+  dashboard.
+
+`37addb5` is not amended. This entry is the correction. No workflow,
+script, secret or notification link uses the Netlify host, and the
+repo's history shows none that did. Render has served the same
+`public/` plus `/api/*` since `render.yaml` landed on 2026-02-17, the
+same day as the Netlify link. Since July the Slack links
+(`DASHBOARD_URL`) have pointed at Render. In February the architecture
+page named Netlify as the dashboard host. The two hosts ran side by
+side for ten months.
+
 ### CR-2026-08-09-1 — Extension guard: not removed on signal-level evidence
 
 | | |

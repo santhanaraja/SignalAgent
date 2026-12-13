@@ -78,7 +78,7 @@
 </div>
 
 <!-- Architecture Diagram -->
-<svg viewBox="0 0 1140 1330" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 1140 1350" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b949e"/>
@@ -99,8 +99,8 @@
   <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
     <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#21262d" stroke-width="0.5"/>
   </pattern>
-  <rect width="1140" height="1330" fill="url(#grid)" rx="12"/>
-  <rect width="1140" height="1330" fill="none" stroke="#30363d" stroke-width="1" rx="12"/>
+  <rect width="1140" height="1350" fill="url(#grid)" rx="12"/>
+  <rect width="1140" height="1350" fill="none" stroke="#30363d" stroke-width="1" rx="12"/>
 
   <!-- Title -->
   <text x="570" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#e6edf3">SignalAgent Pipeline Architecture</text>
@@ -367,6 +367,7 @@
   <text x="990" y="1254" text-anchor="middle" font-size="9" font-weight="600" fill="#d29922">FRED (key-gated, honest fallbacks)</text>
 
   <text x="570" y="1300" text-anchor="middle" font-size="9" fill="#8b949e">repo commits are the data bus: CI computes → commits JSON artifacts → Render redeploys and serves them</text>
+  <text x="570" y="1320" text-anchor="middle" font-size="9" fill="#8b949e">until 2026-12-03 every push also deployed a static mirror of public/ to Netlify (marketsignalagent.netlify.app) · GitHub link removed 2026-12-13</text>
 
 </svg>
 
@@ -454,8 +455,9 @@
   <div class="comp">
     <h3><div class="icon" style="background:#3fb950">CD</div>Automation &amp; Deploy</h3>
     <p>Compute happens in GitHub Actions: update-signals (cron */15 during market hours — throttled by GitHub's scheduler to roughly hourly in practice) runs signal engine → history manager → framework and commits the JSON artifacts; rotate-universe fires Saturday 01:00 UTC (= Friday 8PM ET) plus manual workflow_dispatch, serialized against the signals job. Every push auto-deploys the Render web service, where Flask (ticker_api.py) serves all /api/* endpoints and the static pages. The repo is the data bus.</p>
+    <p style="margin-top:10px"><strong>Correction (2026-12-13): Netlify was a second host until December.</strong> From 2026-02-17 the repo was git-connected to Netlify (GitHub webhook + read-only deploy key), which published <code>public/</code> as a static mirror at marketsignalagent.netlify.app — static files only, so every <code>/api/*</code> call (ticker search, the framework page's live endpoints) returned 404 there. Every push, the bot's bake commits included, was a Netlify production deploy. Commit <code>37addb5</code> (2026-07-05), which rewrote this page, deleted <code>netlify.toml</code> and called Netlify hosting dead; that message was wrong — the site kept deploying from Netlify's own settings, and it serves <code>framework.json</code>, which did not exist until July. Deploys stopped after commit <code>2fcc5a9</code> (2026-12-03 15:35 UTC), when Netlify paused the team's production deploys on billing credits. The webhook and deploy key were removed on 2026-12-13, which retires the mirror; its frozen copy stays reachable until the site is deleted in Netlify's dashboard. Ruling: <a href="https://github.com/santhanaraja/SignalAgent/blob/main/docs/decisions/CHAT-RULINGS.md#cr-2026-12-13-1">CR-2026-12-13-1</a>.</p>
     <div class="file">.github/workflows/ · render.yaml · ticker_api.py</div>
-    <div class="tech"><span class="tag">GitHub Actions</span><span class="tag">Render</span><span class="tag">Flask</span><span class="tag">auto-deploy</span></div>
+    <div class="tech"><span class="tag">GitHub Actions</span><span class="tag">Render</span><span class="tag">Flask</span><span class="tag">auto-deploy</span><span class="tag">Netlify mirror (retired 2026-12-13)</span></div>
   </div>
 </div>
 
@@ -466,7 +468,7 @@
   <strong style="color:var(--blue)">~Hourly (market hours):</strong> active universe → <span style="color:var(--blue)">signal_engine</span> → indicators + momentum + fundamentals + breakers → <span style="color:var(--yellow)">score_stock()</span> (5 components) → signal bands → <span style="color:var(--yellow)">compute_trade_signal()</span> (tally + ladder) → <span style="color:var(--blue)">signals.json</span> → <span style="color:var(--cyan)">history_manager</span> → 8 event types + snapshots<br>
   <strong style="color:var(--yellow)">Framework (same run):</strong> <span style="color:var(--yellow)">regime gauge</span> (trend chassis + throttles + macro_inputs) → <span style="color:var(--yellow)">legacy theme ranker</span> (display-only, retiring) → <span style="color:var(--pink)">position engine</span> (5 conditions + A+ grade → <span style="color:var(--cyan)">position_events.json</span>) → <span style="color:var(--red)">rule engine R1–R27</span> (active state = holdings&#39; groups; R5→R28) → <span style="color:var(--yellow)">R28 dollar caps</span> → <span style="color:var(--yellow)">framework.json</span> (incl. universe_leadership)<br>
   <strong style="color:var(--green)">Saturday rotation:</strong> the universe gate re-reads (top-15 selected groups; weeks_in_universe advances) — legacy theme Sunday review continues display-only until Phase 3<br>
-  <strong style="color:var(--green)">Serving:</strong> CI commits JSON → Render auto-deploys → Flask serves <span style="color:var(--blue)">/api/*</span> + static pages; <span style="color:var(--cyan)">history.html</span> merges history.json + position_events.json into one timeline
+  <strong style="color:var(--green)">Serving:</strong> CI commits JSON → Render auto-deploys → Flask serves <span style="color:var(--blue)">/api/*</span> + static pages; <span style="color:var(--cyan)">history.html</span> merges history.json + position_events.json into one timeline (2026-02-17 to 2026-12-03 every push also deployed a static mirror of public/ to Netlify; retired 2026-12-13)
 </div>
 
 </div>
