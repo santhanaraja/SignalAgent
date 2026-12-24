@@ -1,75 +1,56 @@
 {
-  "generated_at": "2026-12-24T19:23:21.652393+00:00",
+  "generated_at": "2026-12-24T23:40:59.971942+00:00",
   "scorer_version": "score_stock_v2",
   "schema": "regime-b-chassis",
   "framework_version": "1.0",
   "regime": {
     "date": "2026-12-24",
-    "regime": "Caution",
-    "regime_color": "#f0883e",
+    "regime": "Risk-on / Choppy",
+    "regime_color": "#d29922",
     "engine": "chassis",
     "chassis": {
       "engine": "chassis",
       "raw_state": "In-Trend-Throttled",
-      "confirmed_state": "Out-Defensive",
-      "regime": "Caution",
-      "exposure_ceiling_pct": 25.0,
+      "confirmed_state": "In-Trend-Throttled",
+      "regime": "Risk-on / Choppy",
+      "exposure_ceiling_pct": 50.0,
       "trend_in": true,
-      "trend_pct": 0.27,
+      "trend_pct": 1.01,
       "throttles": {
         "vix": {
           "firing": false,
-          "value": 17.56,
+          "value": 16.45,
           "cut": 22.0
         },
         "hy": {
           "firing": false,
-          "pctile": 73.3,
+          "pctile": 70.0,
           "cut": 90.0,
           "basis": "fred_oas_pctile"
         },
         "breadth": {
           "firing": true,
-          "value": -1.42,
+          "value": -1.27,
           "cut": -0.5
         }
       },
       "throttles_firing": 1,
       "hysteresis": {
-        "up": 1,
+        "up": 0,
         "down": 0,
         "n": 2,
         "mode": "asymmetric"
       },
       "replay": {
-        "days_used": 59,
+        "days_used": 60,
         "window": 60,
         "start": "2026-10-01",
-        "end": "2026-12-23"
+        "end": "2026-12-24"
       },
       "hy_basis": "fred_oas_pctile",
-      "hy_pctile": 73.3,
+      "hy_pctile": 70.0,
       "degraded": false,
-      "degraded_reason": null,
-      "intraday_preview": {
-        "as_of": "2026-12-24",
-        "raw_state": "In-Trend-Throttled",
-        "throttles": {
-          "vix": {
-            "firing": false,
-            "value": 16.45
-          },
-          "hy": {
-            "firing": false,
-            "pctile": 70.0
-          },
-          "breadth": {
-            "firing": true,
-            "value": -1.27
-          }
-        },
-        "note": "forming bar \u2014 display only, never steps the ladder (close-basis law, ruled 2026-07-23)"
-      }
+      "degraded_reason": null
     },
     "gauges": {
       "vix_5d_avg": {
@@ -125,10 +106,10 @@
     "regime_change_pending": true,
     "consecutive_weeks_at_state": 1,
     "confirmations_needed": 2,
-    "consecutive_degraded_weeks": 6,
+    "consecutive_degraded_weeks": 0,
     "consecutive_degraded_weeks_completed": 5,
     "intra_week_override": null,
-    "action": "No new aggressive positions; raise stops; consider trimming."
+    "action": "Hold existing positions; new entries only on A+ setups; tighter stops."
   },
   "universe_leadership": [
     {
@@ -476,36 +457,36 @@
     }
   ],
   "position_signals": {
-    "generated_at": "2026-12-24T19:23:21.651194+00:00",
+    "generated_at": "2026-12-24T23:40:59.970881+00:00",
     "account": "TOS",
     "schema_version": "1.2",
-    "regime_state": "Caution",
+    "regime_state": "Risk-on / Choppy",
     "tickers": {
       "WAT": {
-        "state": "RE_ENTRY_ARMING",
+        "state": "HELD",
         "conditions": {
           "1_trigger": {
             "name": "trigger",
             "met": true,
-            "detail": "close 481.98 above SMA20 474.05"
+            "detail": "close 486.12 above SMA20 475.61"
           },
           "2_confirmation": {
             "name": "confirmation",
             "met": true,
-            "detail": "close 481.98 > SMA20 + 0.5*ATR14 (479.63)",
-            "consecutive_closes_above": 6,
-            "atr14": 11.16
+            "detail": "close 486.12 > SMA20 + 0.5*ATR14 (480.99)",
+            "consecutive_closes_above": 7,
+            "atr14": 10.76
           },
           "3_regime_gate": {
-            "met": false,
-            "mode": "blocked",
-            "detail": "regime Caution \u2014 re-entry blocked",
+            "met": true,
+            "mode": "conditional",
+            "detail": "regime Risk-on / Choppy \u2014 conditional, A+ setups only",
             "name": "regime_gate"
           },
           "4_slope": {
             "name": "slope",
             "met": true,
-            "detail": "SMA20 474.05 vs 5d ago 467.04 (flat/rising)"
+            "detail": "SMA20 475.61 vs 5d ago 467.96 (flat/rising)"
           },
           "5_thesis": {
             "name": "thesis",
@@ -513,32 +494,28 @@
             "detail": "group 'Life Sciences Tools & Services' in universe (top-15)"
           }
         },
-        "conditions_met": 4,
-        "all_conditions_met": false,
-        "extension_pct": 1.67,
-        "extension_atr": 0.71,
-        "close": 481.98,
-        "sma5": 483.66,
-        "sma10": 473.62,
-        "sma20": 474.05,
+        "conditions_met": 5,
+        "all_conditions_met": true,
+        "extension_pct": 2.21,
+        "extension_atr": 0.98,
+        "close": 486.12,
+        "sma5": 484.0,
+        "sma10": 476.61,
+        "sma20": 475.61,
         "assess_inputs": {
-          "close": 481.9800109863281,
-          "sma20": 474.0500030517578,
-          "sma20_5d_ago": 467.0405029296875,
-          "atr14": 11.160714285714286,
-          "consecutive_closes_above": 6,
-          "regime_state": "Caution",
+          "close": 486.1199951171875,
+          "sma20": 475.6095031738281,
+          "sma20_5d_ago": 467.9565032958984,
+          "atr14": 10.76356942313058,
+          "consecutive_closes_above": 7,
+          "regime_state": "Risk-on / Choppy",
           "group_in_universe": true,
           "kind": "holding"
         },
-        "intraday_preview": {
-          "as_of": "2026-12-24",
-          "would_state": "RE_ENTRY_ARMING",
-          "close": 486.12,
-          "sma20": 475.61,
-          "conditions_met": 4,
-          "a_plus_only": false,
-          "note": "forming bar \u2014 display only; the close decides (D-018). No transition, no event, no state change."
+        "stop": {
+          "type": "sma20_close",
+          "level": 475.61,
+          "detail": "exit on close below SMA20 (475.61)"
         },
         "ticker": "WAT",
         "kind": "holding",
@@ -554,8 +531,7 @@
         "exit_drift": {
           "status": "ok",
           "closes_since_exit_fired": 0,
-          "ladder_state": "RE_ENTRY_ARMING",
-          "message": "WAT: exit fired on the latest confirmed close \u2014 not yet drift."
+          "ladder_state": "HELD"
         }
       },
       "NTAP": {
@@ -564,25 +540,25 @@
           "1_trigger": {
             "name": "trigger",
             "met": true,
-            "detail": "close 202.83 above SMA20 178.54"
+            "detail": "close 206.18 above SMA20 180.60"
           },
           "2_confirmation": {
             "name": "confirmation",
             "met": true,
-            "detail": "close 202.83 > SMA20 + 0.5*ATR14 (182.47)",
-            "consecutive_closes_above": 6,
-            "atr14": 7.87
+            "detail": "close 206.18 > SMA20 + 0.5*ATR14 (184.50)",
+            "consecutive_closes_above": 7,
+            "atr14": 7.8
           },
           "3_regime_gate": {
-            "met": false,
-            "mode": "blocked",
-            "detail": "regime Caution \u2014 re-entry blocked",
+            "met": true,
+            "mode": "conditional",
+            "detail": "regime Risk-on / Choppy \u2014 conditional, A+ setups only",
             "name": "regime_gate"
           },
           "4_slope": {
             "name": "slope",
             "met": true,
-            "detail": "SMA20 178.54 vs 5d ago 170.76 (flat/rising)"
+            "detail": "SMA20 180.60 vs 5d ago 171.68 (flat/rising)"
           },
           "5_thesis": {
             "name": "thesis",
@@ -590,33 +566,28 @@
             "detail": "group 'Technology Hardware, Storage & Peripherals' in universe (top-15)"
           }
         },
-        "conditions_met": 4,
-        "all_conditions_met": false,
-        "extension_pct": 13.61,
-        "extension_atr": 3.09,
-        "close": 202.83,
-        "sma5": 198.06,
-        "sma10": 183.94,
-        "sma20": 178.54,
+        "conditions_met": 5,
+        "all_conditions_met": true,
+        "extension_pct": 14.17,
+        "extension_atr": 3.28,
+        "close": 206.18,
+        "sma5": 201.15,
+        "sma10": 187.28,
+        "sma20": 180.6,
         "assess_inputs": {
-          "close": 202.8300018310547,
-          "sma20": 178.5385009765625,
-          "sma20_5d_ago": 170.75650024414062,
-          "atr14": 7.869284493582589,
-          "consecutive_closes_above": 6,
-          "regime_state": "Caution",
+          "close": 206.17999267578125,
+          "sma20": 180.59750061035157,
+          "sma20_5d_ago": 171.68400039672852,
+          "atr14": 7.80321284702846,
+          "consecutive_closes_above": 7,
+          "regime_state": "Risk-on / Choppy",
           "group_in_universe": true,
           "kind": "holding"
         },
-        "render_note": "re-render verdict RE_ENTRY_ARMING differs from the committed HELD on a byte-identical last bar (regime/universe/config moved) \u2014 the next confirmed close decides (D-018)",
-        "intraday_preview": {
-          "as_of": "2026-12-24",
-          "would_state": "HELD",
-          "close": 206.18,
-          "sma20": 180.6,
-          "conditions_met": 4,
-          "a_plus_only": false,
-          "note": "forming bar \u2014 display only; the close decides (D-018). No transition, no event, no state change."
+        "stop": {
+          "type": "sma20_close",
+          "level": 180.6,
+          "detail": "exit on close below SMA20 (180.60)"
         },
         "ticker": "NTAP",
         "kind": "holding",
@@ -641,25 +612,25 @@
           "1_trigger": {
             "name": "trigger",
             "met": true,
-            "detail": "close 352.73 above SMA20 342.36"
+            "detail": "close 360.28 above SMA20 343.77"
           },
           "2_confirmation": {
             "name": "confirmation",
             "met": true,
-            "detail": "close 352.73 > SMA20 + 0.5*ATR14 (348.35)",
-            "consecutive_closes_above": 6,
-            "atr14": 11.98
+            "detail": "close 360.28 > SMA20 + 0.5*ATR14 (349.68)",
+            "consecutive_closes_above": 7,
+            "atr14": 11.82
           },
           "3_regime_gate": {
-            "met": false,
-            "mode": "blocked",
-            "detail": "regime Caution \u2014 re-entry blocked",
+            "met": true,
+            "mode": "conditional",
+            "detail": "regime Risk-on / Choppy \u2014 conditional, A+ setups only",
             "name": "regime_gate"
           },
           "4_slope": {
             "name": "slope",
             "met": true,
-            "detail": "SMA20 342.36 vs 5d ago 337.96 (flat/rising)"
+            "detail": "SMA20 343.77 vs 5d ago 338.35 (flat/rising)"
           },
           "5_thesis": {
             "name": "thesis",
@@ -667,33 +638,28 @@
             "detail": "group 'Life Sciences Tools & Services' in universe (top-15)"
           }
         },
-        "conditions_met": 4,
-        "all_conditions_met": false,
-        "extension_pct": 3.03,
-        "extension_atr": 0.87,
-        "close": 352.73,
-        "sma5": 347.59,
-        "sma10": 337.37,
-        "sma20": 342.36,
+        "conditions_met": 5,
+        "all_conditions_met": true,
+        "extension_pct": 4.8,
+        "extension_atr": 1.4,
+        "close": 360.28,
+        "sma5": 351.42,
+        "sma10": 340.64,
+        "sma20": 343.77,
         "assess_inputs": {
-          "close": 352.7300109863281,
-          "sma20": 342.3625,
-          "sma20_5d_ago": 337.9604995727539,
-          "atr14": 11.982853480747767,
-          "consecutive_closes_above": 6,
-          "regime_state": "Caution",
+          "close": 360.2799987792969,
+          "sma20": 343.7725006103516,
+          "sma20_5d_ago": 338.3524993896484,
+          "atr14": 11.824281964983259,
+          "consecutive_closes_above": 7,
+          "regime_state": "Risk-on / Choppy",
           "group_in_universe": true,
           "kind": "holding"
         },
-        "render_note": "re-render verdict RE_ENTRY_ARMING differs from the committed HELD on a byte-identical last bar (regime/universe/config moved) \u2014 the next confirmed close decides (D-018)",
-        "intraday_preview": {
-          "as_of": "2026-12-24",
-          "would_state": "HELD",
-          "close": 360.28,
-          "sma20": 343.77,
-          "conditions_met": 4,
-          "a_plus_only": false,
-          "note": "forming bar \u2014 display only; the close decides (D-018). No transition, no event, no state change."
+        "stop": {
+          "type": "sma20_close",
+          "level": 343.77,
+          "detail": "exit on close below SMA20 (343.77)"
         },
         "ticker": "CRL",
         "kind": "holding",
@@ -718,25 +684,25 @@
           "1_trigger": {
             "name": "trigger",
             "met": false,
-            "detail": "close 41.57 below SMA20 43.05"
+            "detail": "close 41.91 below SMA20 42.87"
           },
           "2_confirmation": {
             "name": "confirmation",
             "met": false,
             "detail": "0/2 consecutive closes above SMA20",
             "consecutive_closes_above": 0,
-            "atr14": 1.48
+            "atr14": 1.42
           },
           "3_regime_gate": {
-            "met": false,
-            "mode": "blocked",
-            "detail": "regime Caution \u2014 re-entry blocked",
+            "met": true,
+            "mode": "conditional",
+            "detail": "regime Risk-on / Choppy \u2014 conditional, A+ setups only",
             "name": "regime_gate"
           },
           "4_slope": {
             "name": "slope",
             "met": false,
-            "detail": "SMA20 43.05 vs 5d ago 44.09 (falling)"
+            "detail": "SMA20 42.87 vs 5d ago 43.78 (falling)"
           },
           "5_thesis": {
             "name": "thesis",
@@ -744,33 +710,24 @@
             "detail": "group 'Oil & Gas Exploration & Production' not in current universe (top-15)"
           }
         },
-        "conditions_met": 0,
+        "conditions_met": 1,
         "all_conditions_met": false,
-        "extension_pct": -3.43,
-        "extension_atr": -1.0,
-        "distance_to_sma20_pct": -3.43,
-        "close": 41.57,
-        "sma5": 40.63,
-        "sma10": 40.24,
-        "sma20": 43.05,
+        "extension_pct": -2.23,
+        "extension_atr": -0.67,
+        "distance_to_sma20_pct": -2.23,
+        "close": 41.91,
+        "sma5": 41.19,
+        "sma10": 40.08,
+        "sma20": 42.87,
         "assess_inputs": {
-          "close": 41.56999969482422,
-          "sma20": 43.045999717712405,
-          "sma20_5d_ago": 44.09449977874756,
-          "atr14": 1.4814284188406808,
+          "close": 41.90999984741211,
+          "sma20": 42.86749973297119,
+          "sma20_5d_ago": 43.775499725341795,
+          "atr14": 1.4203570229666573,
           "consecutive_closes_above": 0,
-          "regime_state": "Caution",
+          "regime_state": "Risk-on / Choppy",
           "group_in_universe": false,
           "kind": "holding"
-        },
-        "intraday_preview": {
-          "as_of": "2026-12-24",
-          "would_state": "WATCHING",
-          "close": 41.91,
-          "sma20": 42.87,
-          "conditions_met": 0,
-          "a_plus_only": false,
-          "note": "forming bar \u2014 display only; the close decides (D-018). No transition, no event, no state change."
         },
         "ticker": "APA",
         "kind": "holding",
@@ -785,37 +742,37 @@
         "days_to_earnings": 62,
         "exit_drift": {
           "status": "action_needed",
-          "closes_since_exit_fired": 35,
+          "closes_since_exit_fired": 36,
           "ladder_state": "WATCHING",
           "anchor_close": "2026-11-02",
-          "message": "APA: the ladder has it WATCHING and the book still holds it 35 confirmed closes after the exit fired (last HELD close 2026-11-02). Counted in confirmed closes, not days."
+          "message": "APA: the ladder has it WATCHING and the book still holds it 36 confirmed closes after the exit fired (last HELD close 2026-11-02). Counted in confirmed closes, not days."
         }
       },
       "MRNA": {
-        "state": "RE_ENTRY_ARMING",
+        "state": "RE_ENTRY_READY",
         "conditions": {
           "1_trigger": {
             "name": "trigger",
             "met": true,
-            "detail": "close 252.12 above SMA20 240.98"
+            "detail": "close 250.86 above SMA20 242.48"
           },
           "2_confirmation": {
             "name": "confirmation",
             "met": true,
-            "detail": "close 252.12 > SMA20 + 0.5*ATR14 (250.55)",
-            "consecutive_closes_above": 5,
-            "atr14": 19.15
+            "detail": "2/2 consecutive closes above SMA20",
+            "consecutive_closes_above": 6,
+            "atr14": 18.51
           },
           "3_regime_gate": {
-            "met": false,
-            "mode": "blocked",
-            "detail": "regime Caution \u2014 re-entry blocked",
+            "met": true,
+            "mode": "conditional",
+            "detail": "regime Risk-on / Choppy \u2014 conditional, A+ setups only",
             "name": "regime_gate"
           },
           "4_slope": {
             "name": "slope",
             "met": true,
-            "detail": "SMA20 240.98 vs 5d ago 231.01 (flat/rising)"
+            "detail": "SMA20 242.48 vs 5d ago 233.27 (flat/rising)"
           },
           "5_thesis": {
             "name": "thesis",
@@ -823,38 +780,39 @@
             "detail": "group 'Biotechnology' in universe (top-15)"
           }
         },
-        "conditions_met": 4,
-        "all_conditions_met": false,
-        "extension_pct": 4.62,
-        "extension_atr": 0.58,
-        "close": 252.12,
-        "sma5": 245.98,
-        "sma10": 237.03,
-        "sma20": 240.98,
+        "conditions_met": 5,
+        "all_conditions_met": true,
+        "extension_pct": 3.46,
+        "extension_atr": 0.45,
+        "a_plus_only": true,
+        "close": 250.86,
+        "sma5": 247.74,
+        "sma10": 238.25,
+        "sma20": 242.48,
         "assess_inputs": {
-          "close": 252.1199951171875,
-          "sma20": 240.9777503967285,
-          "sma20_5d_ago": 231.01175079345703,
-          "atr14": 19.15357208251953,
-          "consecutive_closes_above": 5,
-          "regime_state": "Caution",
+          "close": 250.86000061035156,
+          "sma20": 242.47875061035157,
+          "sma20_5d_ago": 233.27475128173828,
+          "atr14": 18.506429399762833,
+          "consecutive_closes_above": 6,
+          "regime_state": "Risk-on / Choppy",
           "group_in_universe": true,
           "kind": "watching"
         },
         "grade": {
-          "grade": "C",
+          "grade": "A+",
           "rows": {
             "1_conditions": {
-              "met": false,
-              "detail": "five mechanical conditions not met"
+              "met": true,
+              "detail": "five mechanical conditions met"
             },
             "2_extension": {
               "met": true,
-              "detail": "extension 0.5817319439138946\u00d7ATR <= 1.8\u00d7"
+              "detail": "extension 0.45288314774039573\u00d7ATR <= 1.8\u00d7"
             },
             "3_approach": {
               "met": true,
-              "detail": "close 252.12 > SMA5 245.98 with up-close off the low"
+              "detail": "close 250.86 > SMA5 247.74 with up-close off the low"
             },
             "4_rsi": {
               "met": true,
@@ -862,7 +820,7 @@
             },
             "5_score": {
               "met": true,
-              "detail": "score 95 >= 75"
+              "detail": "score 92 >= 75"
             },
             "6_breaker": {
               "met": true,
@@ -873,29 +831,18 @@
               "detail": "36 sessions before the print (\u2265 15)"
             }
           },
-          "failing": [
-            "1_conditions"
-          ],
-          "reasons": "five mechanical conditions not met"
+          "failing": [],
+          "reasons": ""
         },
         "grade_inputs": {
-          "sma5": 245.97999877929686,
+          "sma5": 247.74199829101562,
           "up_close_since_swing_low": true,
-          "rsi14": 58.240853926056516,
-          "quality_score": 95,
+          "rsi14": 57.503380916526886,
+          "quality_score": 92,
           "ytd_basis": "prior_year_close",
           "score_waived": false,
           "breaker_status": "clear",
           "runway_sessions": 36
-        },
-        "intraday_preview": {
-          "as_of": "2026-12-24",
-          "would_state": "RE_ENTRY_ARMING",
-          "close": 250.86,
-          "sma20": 242.48,
-          "conditions_met": 4,
-          "a_plus_only": false,
-          "note": "forming bar \u2014 display only; the close decides (D-018). No transition, no event, no state change."
         },
         "ticker": "MRNA",
         "kind": "watching",
@@ -912,25 +859,25 @@
           "1_trigger": {
             "name": "trigger",
             "met": false,
-            "detail": "close 55.31 below SMA20 57.39"
+            "detail": "close 55.92 below SMA20 57.10"
           },
           "2_confirmation": {
             "name": "confirmation",
             "met": false,
             "detail": "0/2 consecutive closes above SMA20",
             "consecutive_closes_above": 0,
-            "atr14": 1.34
+            "atr14": 1.28
           },
           "3_regime_gate": {
-            "met": false,
-            "mode": "blocked",
-            "detail": "regime Caution \u2014 re-entry blocked",
+            "met": true,
+            "mode": "conditional",
+            "detail": "regime Risk-on / Choppy \u2014 conditional, A+ setups only",
             "name": "regime_gate"
           },
           "4_slope": {
             "name": "slope",
             "met": false,
-            "detail": "SMA20 57.39 vs 5d ago 58.84 (falling)"
+            "detail": "SMA20 57.10 vs 5d ago 58.46 (falling)"
           },
           "5_thesis": {
             "name": "thesis",
@@ -938,22 +885,22 @@
             "detail": "group 'Regional Banks' not in current universe (top-15)"
           }
         },
-        "conditions_met": 0,
+        "conditions_met": 1,
         "all_conditions_met": false,
-        "extension_pct": -3.62,
-        "extension_atr": -1.56,
-        "distance_to_sma20_pct": -3.62,
-        "close": 55.31,
-        "sma5": 54.85,
-        "sma10": 54.46,
-        "sma20": 57.39,
+        "extension_pct": -2.06,
+        "extension_atr": -0.92,
+        "distance_to_sma20_pct": -2.06,
+        "close": 55.92,
+        "sma5": 55.13,
+        "sma10": 54.48,
+        "sma20": 57.1,
         "assess_inputs": {
-          "close": 55.310001373291016,
-          "sma20": 57.38799991607666,
-          "sma20_5d_ago": 58.837999534606936,
-          "atr14": 1.3353571210588728,
+          "close": 55.91999816894531,
+          "sma20": 57.09599990844727,
+          "sma20_5d_ago": 58.46249961853027,
+          "atr14": 1.2817856924874442,
           "consecutive_closes_above": 0,
-          "regime_state": "Caution",
+          "regime_state": "Risk-on / Choppy",
           "group_in_universe": false,
           "kind": "watching"
         },
@@ -966,19 +913,19 @@
             },
             "2_extension": {
               "met": true,
-              "detail": "extension -1.556136938961985\u00d7ATR <= 1.8\u00d7"
+              "detail": "extension -0.9174714200622703\u00d7ATR <= 1.8\u00d7"
             },
             "3_approach": {
               "met": true,
-              "detail": "close 55.31 > SMA5 54.85 with up-close off the low"
+              "detail": "close 55.92 > SMA5 55.13 with up-close off the low"
             },
             "4_rsi": {
               "met": false,
-              "detail": "RSI 37 outside [45, 70]"
+              "detail": "RSI 41 outside [45, 70]"
             },
             "5_score": {
               "met": false,
-              "detail": "score 53 < 75"
+              "detail": "score 48 < 75"
             },
             "6_breaker": {
               "met": false,
@@ -995,26 +942,17 @@
             "5_score",
             "6_breaker"
           ],
-          "reasons": "five mechanical conditions not met; RSI 37 outside [45, 70]; score 53 < 75; group breaker unknown (no group data)"
+          "reasons": "five mechanical conditions not met; RSI 41 outside [45, 70]; score 48 < 75; group breaker unknown (no group data)"
         },
         "grade_inputs": {
-          "sma5": 54.84800033569336,
+          "sma5": 55.12799987792969,
           "up_close_since_swing_low": true,
-          "rsi14": 36.893162406792044,
-          "quality_score": 53,
+          "rsi14": 40.590763906185806,
+          "quality_score": 48,
           "ytd_basis": "prior_year_close",
           "score_waived": false,
           "breaker_status": null,
           "runway_sessions": 16
-        },
-        "intraday_preview": {
-          "as_of": "2026-12-24",
-          "would_state": "WATCHING",
-          "close": 55.92,
-          "sma20": 57.1,
-          "conditions_met": 0,
-          "a_plus_only": false,
-          "note": "forming bar \u2014 display only; the close decides (D-018). No transition, no event, no state change."
         },
         "ticker": "CFG",
         "kind": "watching",
@@ -1031,25 +969,25 @@
           "1_trigger": {
             "name": "trigger",
             "met": true,
-            "detail": "close 257.07 above SMA20 242.25"
+            "detail": "close 259.64 above SMA20 244.77"
           },
           "2_confirmation": {
             "name": "confirmation",
             "met": true,
-            "detail": "close 257.07 > SMA20 + 0.5*ATR14 (249.07)",
-            "consecutive_closes_above": 5,
-            "atr14": 13.64
+            "detail": "close 259.64 > SMA20 + 0.5*ATR14 (251.35)",
+            "consecutive_closes_above": 6,
+            "atr14": 13.17
           },
           "3_regime_gate": {
-            "met": false,
-            "mode": "blocked",
-            "detail": "regime Caution \u2014 re-entry blocked",
+            "met": true,
+            "mode": "conditional",
+            "detail": "regime Risk-on / Choppy \u2014 conditional, A+ setups only",
             "name": "regime_gate"
           },
           "4_slope": {
             "name": "slope",
             "met": true,
-            "detail": "SMA20 242.25 vs 5d ago 235.60 (flat/rising)"
+            "detail": "SMA20 244.77 vs 5d ago 235.80 (flat/rising)"
           },
           "5_thesis": {
             "name": "thesis",
@@ -1057,21 +995,21 @@
             "detail": "group 'Systems Software' not in current universe (top-15)"
           }
         },
-        "conditions_met": 3,
+        "conditions_met": 4,
         "all_conditions_met": false,
-        "extension_pct": 6.12,
-        "extension_atr": 1.09,
-        "close": 257.07,
-        "sma5": 252.58,
-        "sma10": 242.31,
-        "sma20": 242.25,
+        "extension_pct": 6.08,
+        "extension_atr": 1.13,
+        "close": 259.64,
+        "sma5": 256.29,
+        "sma10": 244.82,
+        "sma20": 244.77,
         "assess_inputs": {
-          "close": 257.07000732421875,
-          "sma20": 242.25200119018555,
-          "sma20_5d_ago": 235.59550094604492,
-          "atr14": 13.644069126674108,
-          "consecutive_closes_above": 5,
-          "regime_state": "Caution",
+          "close": 259.6400146484375,
+          "sma20": 244.76900177001954,
+          "sma20_5d_ago": 235.79900131225585,
+          "atr14": 13.170209612165179,
+          "consecutive_closes_above": 6,
+          "regime_state": "Risk-on / Choppy",
           "group_in_universe": false,
           "kind": "watching"
         },
@@ -1084,15 +1022,15 @@
             },
             "2_extension": {
               "met": true,
-              "detail": "extension 1.0860400952575098\u00d7ATR <= 1.8\u00d7"
+              "detail": "extension 1.1291401819969338\u00d7ATR <= 1.8\u00d7"
             },
             "3_approach": {
               "met": true,
-              "detail": "close 257.07 > SMA5 252.58 with up-close off the low"
+              "detail": "close 259.64 > SMA5 256.29 with up-close off the low"
             },
             "4_rsi": {
               "met": true,
-              "detail": "RSI 58 in [45, 70]"
+              "detail": "RSI 59 in [45, 70]"
             },
             "5_score": {
               "met": true,
@@ -1114,23 +1052,14 @@
           "reasons": "five mechanical conditions not met; group breaker unknown (no group data)"
         },
         "grade_inputs": {
-          "sma5": 252.5780029296875,
+          "sma5": 256.2860046386719,
           "up_close_since_swing_low": true,
-          "rsi14": 57.69317677052623,
+          "rsi14": 58.775765283959686,
           "quality_score": 92,
           "ytd_basis": "prior_year_close",
           "score_waived": false,
           "breaker_status": null,
           "runway_sessions": 48
-        },
-        "intraday_preview": {
-          "as_of": "2026-12-24",
-          "would_state": "RE_ENTRY_ARMING",
-          "close": 259.64,
-          "sma20": 244.77,
-          "conditions_met": 3,
-          "a_plus_only": false,
-          "note": "forming bar \u2014 display only; the close decides (D-018). No transition, no event, no state change."
         },
         "ticker": "CRWD",
         "kind": "watching",
@@ -1144,69 +1073,40 @@
     },
     "transitions": [
       {
-        "timestamp": "2026-12-24T19:23:20.668282+00:00",
+        "timestamp": "2026-12-24T23:40:59.053421+00:00",
         "type": "position_state_change",
-        "severity": "critical",
+        "severity": "medium",
         "group": "Life Sciences Tools & Services",
         "ticker": "WAT",
-        "description": "WAT: HELD \u2192 RE_ENTRY_ARMING (confirmed 2026-12-23 bar revised: high/low \u2014 [484.21, 485.845, 478.8001, 481.98] \u2192 [484.21, 485.85, 478.8, 481.98])",
+        "description": "WAT: RE_ENTRY_ARMING \u2192 HELD",
         "detail": {
-          "from_state": "HELD",
-          "to_state": "RE_ENTRY_ARMING",
-          "close": 481.98,
-          "sma20": 474.05,
-          "extension_pct": 1.67,
-          "extension_atr": 0.71,
-          "conditions_met": "4/5",
-          "bar_date": "2026-12-23",
-          "revised": true,
-          "revision": {
-            "old_bar_ohlc": [
-              484.21,
-              485.845,
-              478.8001,
-              481.98
-            ],
-            "new_bar_ohlc": [
-              484.21,
-              485.85,
-              478.8,
-              481.98
-            ]
-          }
+          "from_state": "RE_ENTRY_ARMING",
+          "to_state": "HELD",
+          "close": 486.12,
+          "sma20": 475.61,
+          "extension_pct": 2.21,
+          "extension_atr": 0.98,
+          "conditions_met": "5/5",
+          "bar_date": "2026-12-24"
         }
       },
       {
-        "timestamp": "2026-12-24T19:23:21.191310+00:00",
+        "timestamp": "2026-12-24T23:40:59.547609+00:00",
         "type": "position_state_change",
-        "severity": "critical",
+        "severity": "high",
         "group": "Biotechnology",
         "ticker": "MRNA",
-        "description": "MRNA: RE_ENTRY_READY \u2192 RE_ENTRY_ARMING (confirmed 2026-12-23 bar revised: open/high \u2014 [248.22, 252.42, 239.25, 252.12] \u2192 [248.43, 252.43, 239.25, 252.12])",
+        "description": "MRNA: RE_ENTRY_ARMING \u2192 RE_ENTRY_READY",
         "detail": {
-          "from_state": "RE_ENTRY_READY",
-          "to_state": "RE_ENTRY_ARMING",
-          "close": 252.12,
-          "sma20": 240.98,
-          "extension_pct": 4.62,
-          "extension_atr": 0.58,
-          "conditions_met": "4/5",
-          "bar_date": "2026-12-23",
-          "revised": true,
-          "revision": {
-            "old_bar_ohlc": [
-              248.22,
-              252.42,
-              239.25,
-              252.12
-            ],
-            "new_bar_ohlc": [
-              248.43,
-              252.43,
-              239.25,
-              252.12
-            ]
-          }
+          "from_state": "RE_ENTRY_ARMING",
+          "to_state": "RE_ENTRY_READY",
+          "close": 250.86,
+          "sma20": 242.48,
+          "extension_pct": 3.46,
+          "extension_atr": 0.45,
+          "conditions_met": "5/5",
+          "a_plus_only": true,
+          "bar_date": "2026-12-24"
         }
       }
     ],
@@ -1219,8 +1119,8 @@
       "not_evaluated": [],
       "holdings_total": 4,
       "measured": 4,
-      "worst_closes_since_exit_fired": 35,
-      "message": "1 holding fired and still held: APA 35 closes",
+      "worst_closes_since_exit_fired": 36,
+      "message": "1 holding fired and still held: APA 36 closes",
       "basis": "confirmed closes (never wall-clock days)",
       "covers": "EXIT side only \u2014 an unrecorded ENTRY is invisible to this engine by construction; it needs a broker-side input that does not exist on this machine"
     }
@@ -1230,52 +1130,52 @@
     "degraded": false,
     "enforcement_class": "COMPUTED (reporting-hard \u2014 cannot block broker orders and does not pretend to)",
     "capital_usd": 97500.0,
-    "regime_state": "Caution",
-    "ceiling_state": "Caution",
-    "ceiling_pct": 25.0,
-    "deployed_usd": 26328.86,
-    "deployed_pct": 27.0,
-    "cash_pct": 73.0,
+    "regime_state": "Risk-on / Choppy",
+    "ceiling_state": "Risk-on / Choppy",
+    "ceiling_pct": 50.0,
+    "deployed_usd": 26697.56,
+    "deployed_pct": 27.38,
+    "cash_pct": 72.62,
     "positions": [
       {
         "ticker": "WAT",
         "shares": 15.0,
-        "price": 481.98,
-        "value_usd": 7229.7,
+        "price": 486.12,
+        "value_usd": 7291.8,
         "group": "Life Sciences Tools & Services",
-        "pct_of_capital": 7.42,
+        "pct_of_capital": 7.48,
         "status": "warning",
-        "message": "WAT $7,230 = 7.4% of capital \u2014 within 0.6pp of the 8% limit"
+        "message": "WAT $7,292 = 7.5% of capital \u2014 within 0.5pp of the 8% limit"
       },
       {
         "ticker": "NTAP",
         "shares": 31.0,
-        "price": 202.83,
-        "value_usd": 6287.73,
+        "price": 206.18,
+        "value_usd": 6391.58,
         "group": "Technology Hardware, Storage & Peripherals",
-        "pct_of_capital": 6.45,
+        "pct_of_capital": 6.56,
         "status": "compliant",
-        "message": "NTAP $6,288 = 6.4% of capital"
+        "message": "NTAP $6,392 = 6.6% of capital"
       },
       {
         "ticker": "CRL",
         "shares": 21.0,
-        "price": 352.73,
-        "value_usd": 7407.33,
+        "price": 360.28,
+        "value_usd": 7565.88,
         "group": "Life Sciences Tools & Services",
-        "pct_of_capital": 7.6,
+        "pct_of_capital": 7.76,
         "status": "warning",
-        "message": "CRL $7,407 = 7.6% of capital \u2014 within 0.4pp of the 8% limit"
+        "message": "CRL $7,566 = 7.8% of capital \u2014 within 0.2pp of the 8% limit"
       },
       {
         "ticker": "APA",
         "shares": 130.0,
-        "price": 41.57,
-        "value_usd": 5404.1,
+        "price": 41.91,
+        "value_usd": 5448.3,
         "group": "Oil & Gas Exploration & Production",
-        "pct_of_capital": 5.54,
+        "pct_of_capital": 5.59,
         "status": "compliant",
-        "message": "APA $5,404 = 5.5% of capital"
+        "message": "APA $5,448 = 5.6% of capital"
       }
     ],
     "groups": [
@@ -1285,53 +1185,53 @@
           "WAT",
           "CRL"
         ],
-        "value_usd": 14637.03,
+        "value_usd": 14857.68,
         "count": 2,
         "unpriced": [],
-        "pct_of_capital": 15.01,
+        "pct_of_capital": 15.24,
         "status": "compliant",
-        "message": "Life Sciences Tools & Services: $14,637 = 15.0% across 2 positions"
+        "message": "Life Sciences Tools & Services: $14,858 = 15.2% across 2 positions"
       },
       {
         "group": "Technology Hardware, Storage & Peripherals",
         "tickers": [
           "NTAP"
         ],
-        "value_usd": 6287.73,
+        "value_usd": 6391.58,
         "count": 1,
         "unpriced": [],
-        "pct_of_capital": 6.45,
+        "pct_of_capital": 6.56,
         "status": "compliant",
-        "message": "Technology Hardware, Storage & Peripherals: $6,288 = 6.4% across 1 position"
+        "message": "Technology Hardware, Storage & Peripherals: $6,392 = 6.6% across 1 position"
       },
       {
         "group": "Oil & Gas Exploration & Production",
         "tickers": [
           "APA"
         ],
-        "value_usd": 5404.1,
+        "value_usd": 5448.3,
         "count": 1,
         "unpriced": [],
-        "pct_of_capital": 5.54,
+        "pct_of_capital": 5.59,
         "status": "compliant",
-        "message": "Oil & Gas Exploration & Production: $5,404 = 5.5% across 1 position"
+        "message": "Oil & Gas Exploration & Production: $5,448 = 5.6% across 1 position"
       }
     ],
     "ceiling": {
       "rule": "R17->R28 (D-008 Q4)",
-      "status": "action_needed",
-      "message": "deployed $26,329 = 27.0% vs the Caution ceiling 25% ($24,375) \u2014 reduce exposure below 25% via normal exit discipline (stops/R11 govern; no same-day forced liquidation)"
+      "status": "compliant",
+      "message": "deployed $26,698 = 27.4% of the Risk-on / Choppy ceiling 50% ($48,750 headroom: $22,052)"
     },
     "cash_floor": {
       "rule": "R18->R28 (informational)",
       "status": "info",
-      "message": "cash $71,171 = 73.0% vs the Caution-implied floor 75% \u2014 the ceiling's complement, not a separate limit"
+      "message": "cash $70,802 = 72.6% vs the Risk-on / Choppy-implied floor 50% \u2014 the ceiling's complement, not a separate limit"
     },
     "summary": {
       "violations": 0,
-      "action_needed": 1,
+      "action_needed": 0,
       "warnings": 2,
-      "compliant": 5,
+      "compliant": 6,
       "no_price": 0,
       "invalid": 0
     }
@@ -1349,7 +1249,7 @@
         "rule": "R2",
         "text": "Risk-off regime -> no new aggressive positions.",
         "status": "compliant",
-        "message": "Regime is Caution. Rule not triggered."
+        "message": "Regime is Risk-on / Choppy. Rule not triggered."
       },
       {
         "rule": "R3",
@@ -1404,7 +1304,7 @@
         "rule": "R10",
         "text": "Stop moves UP only. Never lower a stop in adversity.",
         "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Stop moves UP only. Never lower a stop in adversity.",
+        "message": "Active groups: Life Sciences Tools & Services, Oil & Gas Exploration & Production, Technology Hardware, Storage & Peripherals. Stop moves UP only. Never lower a stop in adversity.",
         "category": "stop_management"
       },
       {
@@ -1425,7 +1325,7 @@
         "rule": "R13",
         "text": "Never override a fired stop.",
         "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Never override a fired stop.",
+        "message": "Active groups: Life Sciences Tools & Services, Oil & Gas Exploration & Production, Technology Hardware, Storage & Peripherals. Never override a fired stop.",
         "category": "stop_override"
       },
       {
@@ -1439,28 +1339,28 @@
         "rule": "R15",
         "text": "Maximum single-position size: 5-8% of relevant account's capital.",
         "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Maximum single-position size: 5-8% of relevant account's capital.",
+        "message": "Active groups: Life Sciences Tools & Services, Oil & Gas Exploration & Production, Technology Hardware, Storage & Peripherals. Maximum single-position size: 5-8% of relevant account's capital.",
         "category": "position_size"
       },
       {
         "rule": "R16",
         "text": "Maximum single-theme exposure: 15% of total book.",
-        "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Maximum single-theme exposure: 15% of total book.",
+        "status": "compliant",
+        "message": "Maximum single-theme exposure: 15% of total book.",
         "category": "theme_concentration"
       },
       {
         "rule": "R17",
         "text": "Maximum total theme exposure (across all active themes): 25% of total book.",
-        "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Maximum total theme exposure (across all active themes): 25% of total book.",
+        "status": "compliant",
+        "message": "Maximum total theme exposure (across all active themes): 25% of total book.",
         "category": "total_theme_exposure"
       },
       {
         "rule": "R18",
         "text": "Minimum cash reserve at all times: 30-40% in money market vehicles.",
-        "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Minimum cash reserve at all times: 30-40% in money market vehicles.",
+        "status": "compliant",
+        "message": "Minimum cash reserve at all times: 30-40% in money market vehicles.",
         "category": "cash_reserve"
       },
       {
@@ -1515,8 +1415,8 @@
       {
         "rule": "R26",
         "text": "No margin leverage on aggressive options trades.",
-        "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. No margin leverage on aggressive options trades.",
+        "status": "compliant",
+        "message": "No margin leverage on aggressive options trades.",
         "category": "margin"
       },
       {
@@ -1554,7 +1454,7 @@
         "rule": "R10",
         "text": "Stop moves UP only. Never lower a stop in adversity.",
         "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Stop moves UP only. Never lower a stop in adversity.",
+        "message": "Active groups: Life Sciences Tools & Services, Oil & Gas Exploration & Production, Technology Hardware, Storage & Peripherals. Stop moves UP only. Never lower a stop in adversity.",
         "category": "stop_management"
       },
       {
@@ -1575,36 +1475,15 @@
         "rule": "R13",
         "text": "Never override a fired stop.",
         "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Never override a fired stop.",
+        "message": "Active groups: Life Sciences Tools & Services, Oil & Gas Exploration & Production, Technology Hardware, Storage & Peripherals. Never override a fired stop.",
         "category": "stop_override"
       },
       {
         "rule": "R15",
         "text": "Maximum single-position size: 5-8% of relevant account's capital.",
         "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Maximum single-position size: 5-8% of relevant account's capital.",
+        "message": "Active groups: Life Sciences Tools & Services, Oil & Gas Exploration & Production, Technology Hardware, Storage & Peripherals. Maximum single-position size: 5-8% of relevant account's capital.",
         "category": "position_size"
-      },
-      {
-        "rule": "R16",
-        "text": "Maximum single-theme exposure: 15% of total book.",
-        "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Maximum single-theme exposure: 15% of total book.",
-        "category": "theme_concentration"
-      },
-      {
-        "rule": "R17",
-        "text": "Maximum total theme exposure (across all active themes): 25% of total book.",
-        "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Maximum total theme exposure (across all active themes): 25% of total book.",
-        "category": "total_theme_exposure"
-      },
-      {
-        "rule": "R18",
-        "text": "Minimum cash reserve at all times: 30-40% in money market vehicles.",
-        "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. Minimum cash reserve at all times: 30-40% in money market vehicles.",
-        "category": "cash_reserve"
       },
       {
         "rule": "R19",
@@ -1640,22 +1519,15 @@
         "status": "elevated",
         "message": "Active groups: Life Sciences Tools & Services, Oil & Gas Exploration & Production, Technology Hardware, Storage & Peripherals. Don't add to position because it's working. Add only on pullbacks per pre-committed plan.",
         "category": "adding_to_position"
-      },
-      {
-        "rule": "R26",
-        "text": "No margin leverage on aggressive options trades.",
-        "status": "elevated",
-        "message": "Elevated \u2014 regime is Caution. No margin leverage on aggressive options trades.",
-        "category": "margin"
       }
     ],
     "summary": {
       "total_rules": 27,
-      "compliant": 10,
-      "action_needed": 17,
+      "compliant": 14,
+      "action_needed": 13,
       "violations": 0
     },
-    "regime_used": "Caution",
+    "regime_used": "Risk-on / Choppy",
     "active_groups_used": [
       "Life Sciences Tools & Services",
       "Oil & Gas Exploration & Production",
@@ -1694,11 +1566,9 @@
   },
   "candidate_grades": {
     "SYRE": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; close 104.38 below SMA5 106.16 \u2014 arriving from above; score 66 < 75",
+      "grade": "B",
+      "reasons": "score 71 < 75",
       "failing": [
-        "1_conditions",
-        "3_approach",
         "5_score"
       ],
       "group": "Biotechnology"
@@ -1714,7 +1584,7 @@
     },
     "KYMR": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; close 153.55 below SMA5 155.81 \u2014 arriving from above; score 60 < 75",
+      "reasons": "five mechanical conditions not met; close 153.23 below SMA5 154.66 \u2014 arriving from above; score 60 < 75",
       "failing": [
         "1_conditions",
         "3_approach",
@@ -1723,44 +1593,38 @@
       "group": "Biotechnology"
     },
     "BIIB": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 60 < 75",
+      "grade": "B",
+      "reasons": "score 65 < 75",
       "failing": [
-        "1_conditions",
         "5_score"
       ],
       "group": "Biotechnology"
     },
     "AMGN": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 71 < 75",
+      "grade": "B",
+      "reasons": "score 71 < 75",
       "failing": [
-        "1_conditions",
         "5_score"
       ],
       "group": "Biotechnology"
     },
     "REGN": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 65 < 75",
+      "grade": "B",
+      "reasons": "score 65 < 75",
       "failing": [
-        "1_conditions",
         "5_score"
       ],
       "group": "Biotechnology"
     },
     "DELL": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 72 < 75",
-      "failing": [
-        "1_conditions",
-        "5_score"
-      ],
+      "grade": "A+",
+      "reasons": "",
+      "failing": [],
       "group": "Technology Hardware, Storage & Peripherals"
     },
     "SNDK": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; close 87.32 below SMA5 90.88 \u2014 arriving from above; RSI 42 outside [45, 70]; score 59 < 75",
+      "reasons": "five mechanical conditions not met; close 87.46 below SMA5 89.06 \u2014 arriving from above; RSI 43 outside [45, 70]; score 59 < 75",
       "failing": [
         "1_conditions",
         "3_approach",
@@ -1771,66 +1635,58 @@
     },
     "STX": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; close 606.11 below SMA5 609.59 \u2014 arriving from above",
+      "reasons": "close 601.03 below SMA5 603.80 \u2014 arriving from above",
       "failing": [
-        "1_conditions",
         "3_approach"
       ],
       "group": "Technology Hardware, Storage & Peripherals"
     },
     "HPE": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; extension 1.8354573384853852\u00d7ATR > 1.8\u00d7",
+      "reasons": "extension 2.0849470127332648\u00d7ATR > 1.8\u00d7",
       "failing": [
-        "1_conditions",
         "2_extension"
       ],
       "group": "Technology Hardware, Storage & Peripherals"
     },
     "P": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; extension 3.3690617557309097\u00d7ATR > 1.8\u00d7",
+      "reasons": "extension 3.419496643424024\u00d7ATR > 1.8\u00d7",
       "failing": [
-        "1_conditions",
         "2_extension"
       ],
       "group": "Technology Hardware, Storage & Peripherals"
     },
     "WDC": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; close 362.62 below SMA5 365.14 \u2014 arriving from above",
+      "reasons": "close 359.77 below SMA5 361.09 \u2014 arriving from above",
       "failing": [
-        "1_conditions",
         "3_approach"
       ],
       "group": "Technology Hardware, Storage & Peripherals"
     },
     "VLO": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; extension 1.8733348657977664\u00d7ATR > 1.8\u00d7; score 72 < 75; group breaker warning",
+      "grade": "B",
+      "reasons": "score 67 < 75; group breaker warning",
       "failing": [
-        "1_conditions",
-        "2_extension",
         "5_score",
         "6_breaker"
       ],
       "group": "Oil & Gas Refining & Marketing"
     },
     "MPC": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 72 < 75; group breaker warning",
+      "grade": "B",
+      "reasons": "score 72 < 75; group breaker warning",
       "failing": [
-        "1_conditions",
         "5_score",
         "6_breaker"
       ],
       "group": "Oil & Gas Refining & Marketing"
     },
     "PSX": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 72 < 75; group breaker warning",
+      "grade": "B",
+      "reasons": "score 72 < 75; group breaker warning",
       "failing": [
-        "1_conditions",
         "5_score",
         "6_breaker"
       ],
@@ -1838,28 +1694,24 @@
     },
     "ANET": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; extension 3.076329510693871\u00d7ATR > 1.8\u00d7",
+      "reasons": "extension 3.129225034161465\u00d7ATR > 1.8\u00d7",
       "failing": [
-        "1_conditions",
         "2_extension"
       ],
       "group": "Communications Equipment"
     },
     "FFIV": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; extension 2.200335517691891\u00d7ATR > 1.8\u00d7; close 448.04 below SMA5 448.44 \u2014 arriving from above",
+      "reasons": "extension 2.1696008852814614\u00d7ATR > 1.8\u00d7",
       "failing": [
-        "1_conditions",
-        "2_extension",
-        "3_approach"
+        "2_extension"
       ],
       "group": "Communications Equipment"
     },
     "CSCO": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; extension 3.2250882452307836\u00d7ATR > 1.8\u00d7; RSI 75 outside [45, 70]",
+      "reasons": "extension 3.2424391965253987\u00d7ATR > 1.8\u00d7; RSI 76 outside [45, 70]",
       "failing": [
-        "1_conditions",
         "2_extension",
         "4_rsi"
       ],
@@ -1867,26 +1719,24 @@
     },
     "LITE": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; close 643.99 below SMA5 671.25 \u2014 arriving from above; score 67 < 75",
+      "reasons": "close 632.33 below SMA5 657.83 \u2014 arriving from above; score 67 < 75",
       "failing": [
-        "1_conditions",
         "3_approach",
         "5_score"
       ],
       "group": "Communications Equipment"
     },
     "MSI": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 65 < 75",
+      "grade": "B",
+      "reasons": "score 65 < 75",
       "failing": [
-        "1_conditions",
         "5_score"
       ],
       "group": "Communications Equipment"
     },
     "CIEN": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; close 274.38 below SMA5 286.23 \u2014 arriving from above; score 61 < 75",
+      "reasons": "five mechanical conditions not met; close 267.35 below SMA5 280.11 \u2014 arriving from above; score 50 < 75",
       "failing": [
         "1_conditions",
         "3_approach",
@@ -1895,146 +1745,125 @@
       "group": "Communications Equipment"
     },
     "DGX": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 71 < 75",
+      "grade": "B",
+      "reasons": "score 62 < 75",
       "failing": [
-        "1_conditions",
         "5_score"
       ],
       "group": "Health Care Services"
     },
     "LH": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; close 379.71 below SMA5 380.28 \u2014 arriving from above; score 71 < 75",
+      "grade": "B",
+      "reasons": "score 71 < 75",
       "failing": [
-        "1_conditions",
-        "3_approach",
         "5_score"
       ],
       "group": "Health Care Services"
     },
     "DVA": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 72 < 75",
+      "grade": "B",
+      "reasons": "score 72 < 75",
       "failing": [
-        "1_conditions",
         "5_score"
       ],
       "group": "Health Care Services"
     },
     "URI": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met",
-      "failing": [
-        "1_conditions"
-      ],
+      "grade": "A+",
+      "reasons": "",
+      "failing": [],
       "group": "Trading Companies & Distributors"
     },
     "TRGP": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met",
-      "failing": [
-        "1_conditions"
-      ],
+      "grade": "A+",
+      "reasons": "",
+      "failing": [],
       "group": "Oil & Gas Storage & Transportation"
     },
     "OKE": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met",
+      "reasons": "extension 1.8407039967655963\u00d7ATR > 1.8\u00d7",
       "failing": [
-        "1_conditions"
+        "2_extension"
       ],
       "group": "Oil & Gas Storage & Transportation"
     },
     "KMI": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met",
+      "reasons": "extension 2.2165588779280645\u00d7ATR > 1.8\u00d7",
       "failing": [
-        "1_conditions"
+        "2_extension"
       ],
       "group": "Oil & Gas Storage & Transportation"
     },
     "WMB": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met",
+      "reasons": "extension 2.111039525043718\u00d7ATR > 1.8\u00d7",
       "failing": [
-        "1_conditions"
+        "2_extension"
       ],
       "group": "Oil & Gas Storage & Transportation"
     },
     "ILMN": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; close 231.91 below SMA5 233.40 \u2014 arriving from above",
+      "reasons": "close 232.75 below SMA5 233.68 \u2014 arriving from above",
       "failing": [
-        "1_conditions",
         "3_approach"
       ],
       "group": "Life Sciences Tools & Services"
     },
     "A": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; close 183.83 below SMA5 184.95 \u2014 arriving from above",
-      "failing": [
-        "1_conditions",
-        "3_approach"
-      ],
+      "grade": "A+",
+      "reasons": "",
+      "failing": [],
       "group": "Life Sciences Tools & Services"
     },
     "TMO": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met",
-      "failing": [
-        "1_conditions"
-      ],
+      "grade": "A+",
+      "reasons": "",
+      "failing": [],
       "group": "Life Sciences Tools & Services"
     },
     "IQV": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; score 73 < 75",
+      "reasons": "extension 2.268124959508018\u00d7ATR > 1.8\u00d7",
       "failing": [
-        "1_conditions",
-        "5_score"
+        "2_extension"
       ],
       "group": "Life Sciences Tools & Services"
     },
     "DHR": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 74 < 75",
-      "failing": [
-        "1_conditions",
-        "5_score"
-      ],
+      "grade": "A+",
+      "reasons": "",
+      "failing": [],
       "group": "Life Sciences Tools & Services"
     },
     "WELL": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; extension 2.3152325322460223\u00d7ATR > 1.8\u00d7; RSI 70 outside [45, 70]",
+      "reasons": "extension 2.955051640949431\u00d7ATR > 1.8\u00d7; RSI 74 outside [45, 70]",
       "failing": [
-        "1_conditions",
         "2_extension",
         "4_rsi"
       ],
       "group": "Health Care REITs"
     },
     "DOC": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met",
-      "failing": [
-        "1_conditions"
-      ],
+      "grade": "A+",
+      "reasons": "",
+      "failing": [],
       "group": "Health Care REITs"
     },
     "VTR": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met",
+      "reasons": "extension 1.98188613247511\u00d7ATR > 1.8\u00d7",
       "failing": [
-        "1_conditions"
+        "2_extension"
       ],
       "group": "Health Care REITs"
     },
     "TGT": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; close 160.39 below SMA5 162.05 \u2014 arriving from above; RSI 44 outside [45, 70]; score 51 < 75",
+      "reasons": "five mechanical conditions not met; close 157.95 below SMA5 161.00 \u2014 arriving from above; RSI 41 outside [45, 70]; score 46 < 75",
       "failing": [
         "1_conditions",
         "3_approach",
@@ -2054,37 +1883,35 @@
     },
     "DLTR": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; score 71 < 75",
+      "reasons": "five mechanical conditions not met; close 147.31 below SMA5 147.81 \u2014 arriving from above; score 57 < 75",
       "failing": [
         "1_conditions",
+        "3_approach",
         "5_score"
       ],
       "group": "Consumer Staples Merchandise Retail"
     },
     "DG": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met",
+      "reasons": "close 139.51 below SMA5 140.17 \u2014 arriving from above",
       "failing": [
-        "1_conditions"
+        "3_approach"
       ],
       "group": "Consumer Staples Merchandise Retail"
     },
     "KEYS": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; close 312.86 below SMA5 324.09 \u2014 arriving from above; group breaker warning",
+      "reasons": "close 307.63 below SMA5 319.50 \u2014 arriving from above; group breaker warning",
       "failing": [
-        "1_conditions",
         "3_approach",
         "6_breaker"
       ],
       "group": "Electronic Equipment & Instruments"
     },
     "ZBRA": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; close 324.69 below SMA5 325.32 \u2014 arriving from above; score 72 < 75; group breaker warning",
+      "grade": "B",
+      "reasons": "score 72 < 75; group breaker warning",
       "failing": [
-        "1_conditions",
-        "3_approach",
         "5_score",
         "6_breaker"
       ],
@@ -2092,10 +1919,9 @@
     },
     "ROP": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; close 446.64 below SMA5 450.19 \u2014 arriving from above; RSI 40 outside [45, 70]; score 46 < 75; group breaker warning",
+      "reasons": "five mechanical conditions not met; RSI 44 outside [45, 70]; score 41 < 75; group breaker warning",
       "failing": [
         "1_conditions",
-        "3_approach",
         "4_rsi",
         "5_score",
         "6_breaker"
@@ -2104,88 +1930,80 @@
     },
     "CAH": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met",
+      "reasons": "five mechanical conditions not met; extension 1.8355100071269432\u00d7ATR > 1.8\u00d7",
       "failing": [
-        "1_conditions"
+        "1_conditions",
+        "2_extension"
       ],
       "group": "Health Care Distributors"
     },
     "MCK": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 71 < 75",
-      "failing": [
-        "1_conditions",
-        "5_score"
-      ],
+      "grade": "A+",
+      "reasons": "",
+      "failing": [],
       "group": "Health Care Distributors"
     },
     "COR": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 65 < 75",
+      "grade": "B",
+      "reasons": "score 59 < 75",
       "failing": [
-        "1_conditions",
         "5_score"
       ],
       "group": "Health Care Distributors"
     },
     "FLEX": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; close 85.27 below SMA5 86.66 \u2014 arriving from above",
+      "reasons": "close 85.31 below SMA5 86.29 \u2014 arriving from above",
       "failing": [
-        "1_conditions",
         "3_approach"
       ],
       "group": "Electronic Manufacturing Services"
     },
     "JBL": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; extension 2.9640363540003722\u00d7ATR > 1.8\u00d7; close 302.65 below SMA5 306.72 \u2014 arriving from above; score 73 < 75",
+      "reasons": "extension 2.7448700539076447\u00d7ATR > 1.8\u00d7; close 300.94 below SMA5 305.31 \u2014 arriving from above",
       "failing": [
-        "1_conditions",
         "2_extension",
-        "3_approach",
-        "5_score"
+        "3_approach"
       ],
       "group": "Electronic Manufacturing Services"
     },
     "TEL": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 68 < 75",
+      "grade": "B",
+      "reasons": "score 68 < 75",
       "failing": [
-        "1_conditions",
         "5_score"
       ],
       "group": "Electronic Manufacturing Services"
     },
     "VRSN": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met",
+      "reasons": "extension 1.806535422242439\u00d7ATR > 1.8\u00d7",
       "failing": [
-        "1_conditions"
+        "2_extension"
       ],
       "group": "Internet Services & Infrastructure"
     },
     "AKAM": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; extension 1.997430450844352\u00d7ATR > 1.8\u00d7",
+      "reasons": "extension 2.107061977097575\u00d7ATR > 1.8\u00d7; close 118.59 below SMA5 118.63 \u2014 arriving from above",
       "failing": [
-        "1_conditions",
-        "2_extension"
+        "2_extension",
+        "3_approach"
       ],
       "group": "Internet Services & Infrastructure"
     },
     "GDDY": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 50 < 75",
+      "grade": "B",
+      "reasons": "score 50 < 75",
       "failing": [
-        "1_conditions",
         "5_score"
       ],
       "group": "Internet Services & Infrastructure"
     },
     "EXPD": {
       "grade": "C",
-      "reasons": "five mechanical conditions not met; score 63 < 75",
+      "reasons": "five mechanical conditions not met; score 71 < 75",
       "failing": [
         "1_conditions",
         "5_score"
@@ -2193,20 +2011,15 @@
       "group": "Air Freight & Logistics"
     },
     "UPS": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met; score 71 < 75",
-      "failing": [
-        "1_conditions",
-        "5_score"
-      ],
+      "grade": "A+",
+      "reasons": "",
+      "failing": [],
       "group": "Air Freight & Logistics"
     },
     "CHRW": {
-      "grade": "C",
-      "reasons": "five mechanical conditions not met",
-      "failing": [
-        "1_conditions"
-      ],
+      "grade": "A+",
+      "reasons": "",
+      "failing": [],
       "group": "Air Freight & Logistics"
     }
   }
