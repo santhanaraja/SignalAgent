@@ -47,7 +47,7 @@ CAP = 97500.0
 BATCH = {
     "ANET": ("2026-09-21", 31, 205.00, 193.8155, 203.51, -46.19, -0.1332,
              204.52, "2026-10-13", 200.43, -126.79),
-    "HPE":  ("2026-09-24", 104, 61.38, 56.4186, 56.205, -538.20, -1.0431,
+    "HPE":  ("2026-09-22", 104, 61.38, 56.4186, 56.205, -538.20, -1.0431,
              63.11, "2026-10-14", 59.91, -332.80),
     "TER":  ("2026-09-28", 15, 398.56, 363.2875, 365.00, -503.40, -0.9514,
              383.85, "2026-10-12", 371.50, -185.25),
@@ -218,8 +218,10 @@ for t, held_on in WITHDRAWN.items():
           "a fill dated while the ladder read HELD makes this an override")
 _tally = [(c["ticker"], c["entry_date"]) for c in now["closed"]
           if override_count(c["overrides"])]
-check("the first FIVE overrides are DNTH, OXY, HPQ, ZBRA, FFIV",
-      {("DNTH", "2026-08-17"), ("OXY", "2026-09-03"), ("HPQ", "2026-09-03"),
+# Five before 2026-12-29 and five after, with HPQ out and HUM in: the
+# broker dated HPQ's sale inside its exit and HUM's before its trigger.
+check("the first FIVE overrides are DNTH, HUM, OXY, ZBRA, FFIV",
+      {("DNTH", "2026-08-17"), ("HUM", "2026-09-02"), ("OXY", "2026-09-03"),
        ("ZBRA", "2026-09-28"), ("FFIV", "2026-10-01")}
       == {k for k in _tally if k[1] <= "2026-10-09"}, str(_tally))
 check("every closed row's attribution parses to a count",

@@ -17,8 +17,9 @@ WHAT IT REFUSES, AND WHY EACH REFUSAL EXISTS:
                             house rule is older than this script: the
                             price reaching a limit is not evidence the
                             limit filled, and an order existing is not
-                            evidence of a fill. IWM and BIIB are exactly
-                            this case and they are NOT migrated.
+                            evidence of a fill. IWM and BIIB were exactly
+                            this case and stayed out until the broker's
+                            history supplied their fills on 2026-12-28.
   * a duplicate           — (ticker, entry_date) already in closed[].
                             BIIB has a SECOND, later trade already in
                             the ledger; migrating the July one must not

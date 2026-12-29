@@ -4,8 +4,11 @@
 closed[] began at VSAT on 2026-08-19. Five trades ran before it existed.
 Three — ARWR, CRWD and GEN — had their only record on a watching row and
 were migrated into closed[]. Two, IWM and BIIB (both sold 2026-07-09),
-have no record anywhere and are NOT migrated: no fill price was ever
-written down, and a trade without a fill is not closed.
+had no fill recorded anywhere and stayed out, because a trade without a
+fill is not closed. The broker's full history supplied both fills on
+2026-12-28 and they are rows now. It also replaced ARWR's prices and exit
+date, and CRWD's exit with its effective price after an oversell that the
+operator reversed.
 
 WHY THIS FILE WAS REWRITTEN ON 2026-10-01. Its first version asserted
 "35 -> 38 closed rows" and "the seven holdings are untouched" against
@@ -42,8 +45,9 @@ MIGRATED = {("ARWR", "2026-07-06"), ("CRWD", "2026-07-20"),
             ("GEN", "2026-08-12")}
 GONE = {"GEN", "ARWR"}
 EXPECT = {                       # ticker: ($, R, shares, entry, stop, fill)
-    "ARWR": (-636.16, -1.2008, 71, 85.36, 77.8985, 76.40),
-    "CRWD": (-264.36, -0.9501, 24, 200.10, 188.5061, 189.085),
+    # ARWR and CRWD on the broker's record since 2026-12-28
+    "ARWR": (-833.18, -1.4975, 71, 85.735, 77.8985, 74.00),
+    "CRWD": (-164.35, -0.5906, 24, 200.10, 188.5061, 193.2521),
     "GEN":  (-161.48, -0.6774, 218, 28.40, 27.3065, 27.66),
 }
 FIELDS = ("ticker", "entry_date", "entry_price", "shares", "entry_stop",
@@ -52,12 +56,12 @@ FIELDS = ("ticker", "entry_date", "entry_price", "shares", "entry_stop",
           "capital_usd_at_exit", "regime_at_entry", "regime_at_exit",
           "fill_source", "basis")
 GOLD = {
-    "ARWR": ("ARWR", "2026-07-06", 85.36, 71, 77.8985, "2026-07-10", 76.40,
-             None, "system_stop", -636.16, -1.2008, -0.6525, 97500.0,
+    "ARWR": ("ARWR", "2026-07-06", 85.735, 71, 77.8985, "2026-07-13", 74.00,
+             0.0, "system_stop", -833.18, -1.4975, -0.8545, 97500.0,
              "Risk-on / Trending", "Risk-on / Choppy", "broker_statement",
              "actual_fill"),
-    "CRWD": ("CRWD", "2026-07-20", 200.10, 24, 188.5061, "2026-07-23", 189.085,
-             None, "system_stop", -264.36, -0.9501, -0.2711, 97500.0,
+    "CRWD": ("CRWD", "2026-07-20", 200.10, 24, 188.5061, "2026-07-23", 193.2521,
+             0.0, "system_stop", -164.35, -0.5906, -0.1686, 97500.0,
              "Risk-on / Trending", "Risk-on / Choppy", "broker_statement",
              "actual_fill"),
     "GEN":  ("GEN", "2026-08-12", 28.40, 218, 27.3065, "2026-08-18", 27.66,
@@ -67,9 +71,12 @@ GOLD = {
 }
 ANCHORS = {
     "ARWR": ["FILED ZERO AFTER A REVERSAL", "13:22 ET",
-             "the 2026-07-13 open of 74.82", "GROSS of fees"],
+             "the 2026-07-13 open of 74.82", "GROSS of fees",
+             "NO ARWR trade on 2026-07-10",
+             "THE 29 EXTRA SHARES WERE AN OPERATOR ERROR"],
     "CRWD": ["split 4:1 ex-2026-07-02", "11:02 ET", "+$26.16",
-             "GROSS of fees", "POST-SPLIT"],
+             "GROSS of fees", "POST-SPLIT", "AN OPERATOR ERROR, CAUGHT AND REVERSED",
+             "24 @ 189.085 = -$264.36 = -0.9501R"],
     "GEN":  ["27.3118", "2026-08-17T20:23:33Z", "2026-08-18T20:19:53Z",
              "NON-FILL 2026-08-27", "HAL 2026-08-28", "next open",
              "REVERSING THEIR OWN 2026-08-18 RULING"],
@@ -173,7 +180,6 @@ def reconstructed_pair(now):
         if w["ticker"] == "CRWD":
             w["note"] = "reconstructed baseline — CRWD SOLD 24 @ 189.085"
             w["overrides"] = "ZERO — reconstructed baseline"
-    (parent.get("schema_notes") or {}).pop("closed_coverage", None)
     return parent, child
 
 
@@ -386,20 +392,24 @@ check("none of the three carries an override any more",
 tally = [(c["ticker"], c["exit_reason"]) for c in now["closed"]
          if override_count(c["overrides"])]
 # and which the broker's dates moved to FIVE on 2026-12-28: ZBRA and FFIV
-# were both sold while the ladder read HELD, HPQ's shape.
-check("the book's override tally is FIVE — DNTH, OXY, HPQ, ZBRA, FFIV",
-      [t for t, _ in tally] == ["DNTH", "OXY", "HPQ", "ZBRA", "FFIV"],
+# were both sold while the ladder read HELD. ON 2026-12-29 THE COUNT HELD
+# AND THE MEMBERS CHANGED: the broker dates HPQ's sale 2026-09-23, with its
+# exit in force, and HUM's 2026-09-16, before its trigger existed.
+check("the book's override tally is FIVE — DNTH, HUM, OXY, ZBRA, FFIV",
+      [t for t, _ in tally] == ["DNTH", "HUM", "OXY", "ZBRA", "FFIV"],
       str(tally))
-check("and HPQ, ZBRA and FFIV are the only discretionary rows",
+check("and ZBRA and FFIV are the only discretionary rows",
       [c["ticker"] for c in now["closed"]
-       if c["exit_reason"] == "discretionary"] == ["HPQ", "ZBRA", "FFIV"])
+       if c["exit_reason"] == "discretionary"] == ["ZBRA", "FFIV"])
 check("GEN is now IN the system-stop census", "GEN" in
       [c["ticker"] for c in now["closed"] if c["exit_reason"] == "system_stop"])
 
-# (4) the two that CANNOT be migrated
+# (4) the two that waited for a fill, and the law that made them wait.
+# The fixture is a name that is not in the ledger: IWM and BIIB were used
+# here until 2026-12-28, and the tool now refuses them as duplicates.
 print("\n(4) a trade with no fill is not closed")
 cmd = [sys.executable, os.path.join(REPO, "scripts", "migrate_orphan_trade.py"),
-       "--ticker", "IWM", "--entry-date", "2026-07-06", "--entry-price", "299.58",
+       "--ticker", "ZZORPH", "--entry-date", "2026-07-06", "--entry-price", "299.58",
        "--shares", "23", "--entry-stop", "293.0438", "--exit-date", "2026-07-09",
        "--fees", "unknown", "--exit-reason", "system_stop", "--fill-source",
        "estimate", "--basis", "close_estimate", "--overrides", "ZERO — x",
@@ -412,19 +422,37 @@ check("the CLI refuses it outright", p.returncode != 0
 p2 = subprocess.run(cmd + ["--exit-fill", "295.27"], capture_output=True, text=True)
 check("bug reintroduced: hand it the reconstructed open and it goes through",
       p2.returncode == 0, "which is why the fill is required, not defaulted")
-check("IWM and BIIB are NOT in closed[]",
-      not ({("IWM", "2026-07-06"), ("BIIB", "2026-07-06")}
-           & {key(c) for c in now["closed"]}))
-check("BIIB's SECOND trade is untouched and still its only row",
-      [key(c) for c in now["closed"] if c["ticker"] == "BIIB"]
-      == [("BIIB", "2026-08-10")])
-cov = (now.get("schema_notes") or {}).get("closed_coverage", "")
-check("and the exclusion is recorded IN THE FILE with its bound",
-      all(x in cov for x in ("IWM", "BIIB", "2026-07-09", "2c869d4",
-                             "-$491.98", "not closed")), f"{len(cov)} chars")
-check("bug reintroduced: without that note closed[] silently claims "
-      "coverage from the book's first day",
-      min(c["entry_date"] for c in now["closed"]) == "2026-07-06")
+FILLED = {   # entry, shares, stop, exit date, BROKER fill, $, R
+    "IWM":  (299.5799, 23, 293.0438, "2026-07-09", 295.045, -104.30, -0.6938),
+    "BIIB": (213.4712, 27, 202.0145, "2026-07-09", 196.96, -445.80, -1.4412)}
+july = {c["ticker"]: c for c in now["closed"] if c["entry_date"] == "2026-07-06"}
+for t, want in FILLED.items():
+    c = july.get(t, {})
+    check(f"{t} is a row at the broker's fill, not at the modelled open",
+          tuple(c.get(f) for f in ("entry_price", "shares", "entry_stop",
+                                   "exit_date", "exit_fill", "realized_usd",
+                                   "realized_r")) == want
+          and c.get("fill_source") == "broker_statement"
+          and c.get("exit_reason") == "system_stop"
+          and override_count(c.get("overrides")) == 0,
+          f"{c.get('realized_usd')} = {c.get('realized_r')}R")
+check("BIIB's SECOND trade is untouched and is a separate row",
+      sorted(key(c) for c in now["closed"] if c["ticker"] == "BIIB")
+      == [("BIIB", "2026-07-06"), ("BIIB", "2026-08-10")]
+      and [c["realized_usd"] for c in now["closed"]
+           if key(c) == ("BIIB", "2026-08-10")]
+      == [c["realized_usd"] for c in child["closed"]
+          if key(c) == ("BIIB", "2026-08-10")])
+check("closed_coverage is retired: the exclusion it bounded no longer exists",
+      "closed_coverage" not in (now.get("schema_notes") or {}))
+check("and closed[] holds all three trades of the book's first day",
+      set(july) == {"IWM", "ARWR", "BIIB"}
+      and min(c["entry_date"] for c in now["closed"]) == "2026-07-06",
+      str(sorted(july)))
+cmd[cmd.index("ZZORPH")] = "IWM"
+p4 = subprocess.run(cmd + ["--exit-fill", "295.045"], capture_output=True, text=True)
+check("bug reintroduced: recording IWM a second time is refused",
+      p4.returncode != 0 and "already in closed[]" in p4.stderr + p4.stdout)
 
 # (5) the whole file still satisfies every ledger law
 print("\n(5) the ledger's own laws, over the whole file")

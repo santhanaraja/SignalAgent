@@ -65,7 +65,7 @@ AAPL = {"ticker": "AAPL", "entry_date": "2026-09-28", "entry_price": 339.86,
 # is not a pin, and one that crashes instead of failing takes the rest
 # of the file down with it.
 CARRIED_KEYS = {
-    ("ANET", "2026-09-21"), ("WAT", "2026-09-21"), ("HPE", "2026-09-24"),
+    ("ANET", "2026-09-21"), ("WAT", "2026-09-21"), ("HPE", "2026-09-22"),
     ("TER", "2026-09-28"), ("NTAP", "2026-09-28"), ("ZBRA", "2026-09-28"),
 }
 CARRIED = {t for t, _ in CARRIED_KEYS}

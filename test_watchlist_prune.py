@@ -12,7 +12,7 @@ Removing the row, blanking it in place, or pointing it at a trade that
 was never filed all count as losing it. The law is keyed on
 (ticker, entry_date), because a later trade under the same ticker does
 not protect an earlier record — BIIB is the live proof, with an August
-row in closed[] and a July one that is still missing.
+row in closed[] and a July one that was missing until 2026-12-28.
 
 WHY THIS FILE WAS REWRITTEN ON 2026-10-01. It used to assert the
 specific prune of 2026-09-28 against the live file: these five names
@@ -110,7 +110,7 @@ print(f"    walking {len(revs)} revisions of positions.json")
 # can, it is; where it cannot, the check falls back to the ticker and
 # SAYS SO, rather than claiming a strictness it is not applying. The
 # fallback is the weaker law — BIIB is the case it cannot distinguish,
-# with an August row filed and a July one missing — and the controls
+# with an August row filed and, until 2026-12-28, no July one — and the controls
 # below drive the strict form directly.
 ISO = re.compile(r"(\d{4}-\d{2}-\d{2})")
 violations, transitions, loose = [], 0, 0
@@ -206,6 +206,11 @@ if revs:
          "note": "SOLD 27 @ 198.92 on 2026-07-09 — entry 2026-07-06, the only "
                  "record of this trade"}]
     kid = copy.deepcopy(last)
+    # The July trade has been a real row since the broker supplied its fill
+    # (2026-12-28), so the fixture takes it out rather than relying on the
+    # live ledger to lack it.
+    kid["closed"] = [c for c in kid.get("closed", [])
+                     if (c["ticker"], c["entry_date"]) != ("BIIB", "2026-07-06")]
     ck2 = {(c["ticker"], c["entry_date"]) for c in kid.get("closed", [])}
     row = jul["watching"][-1]
     dates = set(re.findall(r"(\d{4}-\d{2}-\d{2})",
@@ -222,6 +227,8 @@ if revs:
     check("and the ticker-keyed fallback would have MISSED it — which is why "
           "the pair is used wherever a date is available",
           any(k[0] == "BIIB" for k in ck2))
+    check("and with the JULY row filed the same loss is covered by its pair",
+          bool(pairs & {(c["ticker"], c["entry_date"]) for c in now["closed"]}))
 
 # (2) the end state of the two prunes
 print("\n(2) the watch list as it stands")
