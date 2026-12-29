@@ -1,5 +1,7 @@
 # Obedience replay — pre-registration
 
+*Amended 2026-12-29: Arm B is no longer blocked. See Amendment 1 at the end.*
+
 **Written 2026-12-29. No result exists.** No fill, exit or profit has been
 computed for any signal the operator did not take.
 
@@ -440,3 +442,132 @@ Late sessions show the first bake that graded them.
 | 12-23 | complete | `b40ed38` | 12-23 18:48 | Choppy 50 | 12 |
 | 12-24 | complete | `56eca4b` | 12-25 18:26 | Choppy 50 | 11 |
 | 12-28 | complete | `821057d` | 12-28 18:11 | Choppy 50 | 14 |
+
+---
+
+# AMENDMENT 1: Arm B's entries fill at the open
+
+**Ruled by the operator 2026-12-29, before any result existed.** No replay fill,
+exit or profit had been computed when this was committed. Everything above
+stands unedited, except for a pointer added under the title. Where the two
+differ, this amendment governs.
+
+**Status: Arm B is specified and no longer blocked. The run is not authorised
+by this amendment.** The price tape (2.5) must still be fetched once and its
+hash recorded here first.
+
+## A1. The ruling
+
+Section 4 offered (a) an entry table built from real entries, recommended, or
+(b) entries at the open. **The operator chose (b).** Arm B's entries fill at the
+next session's open plus 5 bps, exactly as in Arm A.
+
+**Arm B is renamed "exit delay only", and every report uses that name.** It
+says nothing about late entries.
+
+## A2. The exit leg
+
+- **Source:** the 37 system-stop sales made before 2026-10-01, in the table
+  below. The 13 sales inside the window and AAPL's (sold 2026-10-01) are
+  excluded.
+- **Draw:** each replay exit draws one whole row, with replacement. The
+  sessions late and the slippage stay together. The 14 start names draw from
+  the table too, never from their own real delay.
+- **Sale day:** Arm A's exit session, plus the row's sessions late.
+- **Price:** that day's open × (1 + slippage). **The 5 bps is not added,**
+  because these are real fills and already contain the cost.
+- **Until sold,** the position keeps its cash, its group slot and its share of
+  the ceiling, and a new A+ on it is ignored.
+- **A drawn exit is final.** A return to HELD while it waits does not cancel it.
+- **If the sale day falls after 2026-12-28,** the position is marked at the
+  12-28 close.
+- **At one open, exits still go before entries,** so proceeds fund that day's
+  entries. This is slightly generous, since the slippage implies a sale after
+  the open.
+- **Draws:** 2,000. Draw *i* uses a generator seeded with 20261229 + *i*,
+  consumed in order of the session each exit falls due, then ticker. Reported
+  as a median and a 5–95% band.
+
+## A3. What this does to the headline
+
+**Arm B will sit close to Arm A by construction.** 32 of the 37 rows were sold
+in the doctrine's own session. The average slippage is -63.3 bps (median
+-38.6), about $40 on a 6.5% position. This is arithmetic on the table, not a
+replay result.
+
+Two consequences, both to be stated beside the number:
+
+1. Section 6 calls Arm A minus the real book "close to a tautology". **Much of
+   that now applies to Arm B as well.** Both arms are always shown together.
+2. The window's own exits ran later than the table. Measured the same way,
+   from the trigger that governed the sale, 5 of the 13 system-stop sales were
+   on time, against 32 of 37 here. So Arm B minus the real book holds
+   **trades not taken, plus this window's extra lateness.** The two legs in
+   section 6 keep those apart.
+
+Section 7, item 5 is narrowed. Arm B's median beating Arm A by a little can
+come from a kept slot changing a later entry. It is still reported first, with
+the position that caused it.
+
+## A4. Limits of the table
+
+- **It understates delay.** Each row is measured from the trigger that governed
+  the sale. An exit that fired, was ignored and then withdrew leaves no trace.
+  The stored bakes show one: BIIB fired on the 2026-08-11 close (`993a132`) and
+  returned to HELD on 08-12 (`f0c8b7f`). Its row counts as on time, against its
+  September trigger. Twelve rows have no stored `EXIT_FIRED` to check against,
+  so there may be others.
+- **37 rows, clustered.** They come from about eleven weeks, with several on the
+  same days. Two of them (APH and PWR) slipped about 3%.
+- **CRWD** is priced at its intended order, 189.085, as `order_entry_errors`
+  requires. **APH** is shown at pre-split prices.
+
+## A5. The table
+
+`Late` is sessions after the doctrine's session. `Slip` is the fill against the
+open of the day it sold, in bps; negative is worse than the open.
+
+**SHA-256:** `41b7c707dd2d9f98dc68bc0e97238b5e49fa253630fe410e868c9cff2486cbc8`
+
+The hash is taken over the 37 rows in the order shown, joined by newlines with
+none at the end, each as `ticker,entered,trigger,sold,late,slip`.
+
+| Ticker | Entered | Trigger close | Sold | Late | Slip | Open | Fill |
+|---|---|---|---|---|---|---|---|
+| BIIB | 2026-07-06 | 2026-07-08 | 2026-07-09 | 0 | -98.5 | 198.92 | 196.96 |
+| IWM | 2026-07-06 | 2026-07-08 | 2026-07-09 | 0 | -7.6 | 295.27 | 295.045 |
+| ARWR | 2026-07-06 | 2026-07-10 | 2026-07-13 | 0 | -109.6 | 74.82 | 74.0 |
+| CRWD | 2026-07-20 | 2026-07-22 | 2026-07-23 | 0 | -22.4 | 189.51 | 189.085 |
+| GEN | 2026-08-12 | 2026-08-17 | 2026-08-18 | 0 | -71.8 | 27.86 | 27.66 |
+| APH | 2026-08-13 | 2026-08-18 | 2026-08-19 | 0 | -308.6 | 162.0 | 157.0 |
+| MPWR | 2026-08-17 | 2026-08-18 | 2026-08-19 | 0 | -57.5 | 1321.12 | 1313.52 |
+| VSAT | 2026-08-12 | 2026-08-18 | 2026-08-19 | 0 | -6.5 | 76.88 | 76.83 |
+| CFG | 2026-08-17 | 2026-08-19 | 2026-08-20 | 0 | -66.7 | 70.51 | 70.04 |
+| DELL | 2026-08-10 | 2026-08-19 | 2026-08-20 | 0 | -73.8 | 439.24 | 436.0 |
+| MET | 2026-08-10 | 2026-08-19 | 2026-08-20 | 0 | -15.8 | 94.94 | 94.79 |
+| TSM | 2026-08-14 | 2026-08-19 | 2026-08-20 | 0 | -14.7 | 408.6 | 408.0 |
+| NET | 2026-08-10 | 2026-08-20 | 2026-08-21 | 0 | 5.0 | 280.86 | 281.0 |
+| PWR | 2026-08-13 | 2026-08-21 | 2026-08-24 | 0 | -294.8 | 637.34 | 618.55 |
+| HPQ | 2026-07-20 | 2026-08-24 | 2026-08-25 | 0 | -24.4 | 28.7 | 28.63 |
+| FANG | 2026-08-17 | 2026-08-25 | 2026-08-26 | 0 | -10.6 | 197.93 | 197.72 |
+| LLY | 2026-08-24 | 2026-08-26 | 2026-08-27 | 0 | -16.3 | 1182.25 | 1180.318 |
+| EOG | 2026-08-20 | 2026-08-27 | 2026-08-28 | 0 | -102.4 | 144.75 | 143.267381 |
+| AMCR | 2026-08-25 | 2026-08-27 | 2026-08-31 | 1 | -36.7 | 46.34 | 46.17 |
+| CGON | 2026-08-10 | 2026-08-28 | 2026-08-31 | 0 | -160.6 | 74.09 | 72.9 |
+| ELV | 2026-08-25 | 2026-08-28 | 2026-08-31 | 0 | -51.8 | 393.94 | 391.9 |
+| RVMD | 2026-08-21 | 2026-08-31 | 2026-09-01 | 0 | -38.6 | 204.64 | 203.8501 |
+| LITE | 2026-08-28 | 2026-09-01 | 2026-09-02 | 0 | -154.2 | 867.714 | 854.33 |
+| FTNT | 2026-08-31 | 2026-09-02 | 2026-09-03 | 0 | -21.9 | 157.5 | 157.155 |
+| BIIB | 2026-08-10 | 2026-09-08 | 2026-09-09 | 0 | 133.3 | 210.5 | 213.3056522 |
+| BMY | 2026-08-24 | 2026-09-08 | 2026-09-09 | 0 | -9.3 | 64.57 | 64.51 |
+| CNC | 2026-09-03 | 2026-09-08 | 2026-09-09 | 0 | -2.3 | 64.44 | 64.425 |
+| MSI | 2026-08-21 | 2026-09-03 | 2026-09-09 | 2 | -19.2 | 463.85 | 462.96 |
+| EQT | 2026-08-26 | 2026-09-11 | 2026-09-14 | 0 | -126.6 | 54.51 | 53.82 |
+| JNJ | 2026-08-27 | 2026-09-09 | 2026-09-14 | 2 | -93.5 | 271.0 | 268.465 |
+| TRGP | 2026-09-02 | 2026-09-11 | 2026-09-14 | 0 | -105.8 | 292.9 | 289.8 |
+| WMB | 2026-09-02 | 2026-09-10 | 2026-09-14 | 1 | -125.7 | 72.51 | 71.5986 |
+| SLB | 2026-08-20 | 2026-09-14 | 2026-09-15 | 0 | 41.8 | 53.79 | 54.015 |
+| SMCI | 2026-08-28 | 2026-09-14 | 2026-09-15 | 0 | -152.4 | 36.74 | 36.18 |
+| OKE | 2026-09-02 | 2026-09-15 | 2026-09-16 | 0 | -7.3 | 93.35 | 93.2822 |
+| HPQ | 2026-09-03 | 2026-09-22 | 2026-09-23 | 0 | -84.2 | 32.34 | 32.0677 |
+| DVN | 2026-08-17 | 2026-09-21 | 2026-09-25 | 3 | -28.9 | 47.84 | 47.7018 |
