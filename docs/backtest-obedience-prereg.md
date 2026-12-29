@@ -1,6 +1,6 @@
 # Obedience replay — pre-registration
 
-*Amended 2026-12-29: Arm B is no longer blocked. See Amendment 1 at the end.*
+*Amended 2026-12-29: Arm B is no longer blocked. See Amendments 1 and 2 at the end.*
 
 **Written 2026-12-29. No result exists.** No fill, exit or profit has been
 computed for any signal the operator did not take.
@@ -571,3 +571,66 @@ none at the end, each as `ticker,entered,trigger,sold,late,slip`.
 | OKE | 2026-09-02 | 2026-09-15 | 2026-09-16 | 0 | -7.3 | 93.35 | 93.2822 |
 | HPQ | 2026-09-03 | 2026-09-22 | 2026-09-23 | 0 | -84.2 | 32.34 | 32.0677 |
 | DVN | 2026-08-17 | 2026-09-21 | 2026-09-25 | 3 | -28.9 | 47.84 | 47.7018 |
+
+---
+
+# AMENDMENT 2: the price tape, and readings fixed before the run
+
+**Written 2026-12-29, after the operator said to run it and before any replay
+result was computed.** The engine existed when this was written, but only its
+gates had been run. They print no replay value.
+
+## B1. The tape
+
+- **SHA-256:** `07f2e5eb96b24990b3a62f35628c822d034cbd346ab80992bbf4217e0a3c2e42`
+- One fetch from Yahoo, 2026-12-29: daily bars from 2026-08-20 to 2026-12-28,
+  9,090 rows. It is cached locally and not committed, like every raw pull here.
+- It covers 101 of the 102 names wanted: the start book, APA, SPY, SGOV and
+  every name graded A+.
+- **`TECH` is missing** because it has since been delisted. It was A+ on four
+  closes. Its fills use the last stored close before the fill. In the stored
+  bakes it never moved more than 24 bps in a day.
+- **SNDK split 8-for-1 on 2026-11-20.** Prices before that are converted back
+  to what traded, and a share count held across the date is multiplied by 8.
+
+## B2. Gates passed before this was committed
+
+| Gate | Result |
+|---|---|
+| Stored grades re-derive, settle bakes | 3,644 of 3,644 |
+| Eligible A+ match the appendix | every session |
+| 10-21 has the same A+ when regraded under Choppy | yes |
+| Opening cash | 3.84% of base |
+| First exit of all 14 start names matches the stored ladder | 14 of 14 |
+| Exit verdict, tape against stored bake | 2,620 of 2,622 |
+
+The two verdict mismatches are **OKE on 11-02** and **AMGN on 12-23**. In both
+the stored bake says exit and the tape says hold. As 2.3 requires, both
+readings are carried: the headline uses the stored verdict wherever there is
+one, and the run is repeated with the tape's verdict throughout.
+
+## B3. Readings the text left open
+
+1. **Room freed at an open counts at that open.** Positions sold at an open are
+   removed before the gate is applied to that open's entries. The rest are
+   marked at the signal close. An Arm B position still waiting to be sold
+   counts in full.
+2. **Signals come from the replay's own book.** A name the operator held but the
+   replay does not is eligible, using the re-derived grade from 2.2.
+3. **Group** is the one in that session's bake, or the last one seen if the name
+   has left the scan.
+4. **Exit draws** are consumed by trigger session, then ticker. Draws are
+   independent, so this cannot change the distribution.
+5. **Random-order band:** 1,000 orderings, reshuffled every session, seeded with
+   21261229 + *i*. In Arm B, ordering *i* is paired with exit draw *i*. "The
+   sign changes" means the 5th and 95th percentiles have different signs.
+6. **Legs.** Each position's profit runs from its 10-01 mark, or its entry fill,
+   to its sale or the 12-28 close. A leg is the replay's sum less the real
+   book's. APA is the real book's only new entry. The two legs add up exactly
+   to the gap.
+7. **FRAGILE** is judged by name: the three largest contributions in the gap's
+   own direction, against half the gap. Arm B uses each name's average over the
+   2,000 draws.
+8. **SPY and SGOV** are bought at the 10-02 open plus 5 bps, with distributions
+   reinvested.
+9. **The real book** uses recorded fills with nothing added.
