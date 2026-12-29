@@ -3,7 +3,11 @@
 
 Nine sales and one ten-session-late entry, recorded from PRICES ALONE:
 the operator had the fills and not the dates, so every closed row here
-carries `exit_date: null` plus a declared `exit_date_pending` reason.
+carried `exit_date: null` plus a declared `exit_date_pending` reason.
+THE BROKER'S HISTORY DATED ALL NINE ON 2026-12-28, so section (1) now pins
+the real dates, ZBRA and FFIV are pinned as discretionary/ONE (both sold
+while the ladder read HELD), and the pending-date LAW is exercised on a
+row put back into that state in memory, since no live row carries it.
 
 WHY A NEW LAW RATHER THAN A LOOSENED ONE. validate_ledger already said
 "a date nobody can order is not a date" and refused nulls outright, and
@@ -60,8 +64,12 @@ BATCH = {
     "APH":  ("2026-10-01", 75, 86.52, 81.3053, 75.4184, -832.62, -2.1289,
              82.69, "2026-10-14", 80.38, -173.25),
 }
+# From the broker's transaction history, 2026-12-28.
+EXIT_DATE = {"ANET": "2026-10-14", "TER": "2026-10-14", "NVDA": "2026-10-14",
+             "APH": "2026-10-22", "HPE": "2026-10-22", "PANW": "2026-10-22",
+             "FTNT": "2026-10-22", "ZBRA": "2026-10-22", "FFIV": "2026-10-22"}
 # The two whose exit was WITHDRAWN by a return to HELD, so whose
-# attribution is conditional on the fill date. Recorded, not absorbed.
+# attribution turned on the fill date. Both sold 2026-10-22, while HELD.
 WITHDRAWN = {"ZBRA": "2026-10-20", "FFIV": "2026-10-21"}
 APA = ("2026-10-09", 130, 46.425, 43.9415, 322.855, 6035.25)
 # the book after the write
@@ -93,16 +101,16 @@ KEYS = {(t, v[0]) for t, v in BATCH.items()}
 # and FAIL when it is PARTLY applied — the three-way split that
 # test_entry_batch needed and this file inherits deliberately.
 _missing = sorted(k for k in KEYS if k not in _clsd)
-if len(_missing) == len(KEYS) and ("APA", "2026-10-09") not in _held:
+if len(_missing) == len(KEYS) and ("APA", "2026-10-09") not in _all:
     print("BATCH-PENDING PINS: NOT RUN — the 2026-10-23 batch is not "
           "applied at all (no closed row for any of the nine, and APA is "
           "not held). These are NOT passes.")
     raise SystemExit(3)
-if _missing or ("APA", "2026-10-09") not in _held:
+if _missing or ("APA", "2026-10-09") not in _all:
     print("BATCH-PENDING PINS\n")
     check("the batch is applied whole, not in part", False,
-          f"not closed: {_missing or 'none'}; APA held: "
-          f"{('APA', '2026-10-09') in _held} — a partial batch is a "
+          f"not closed: {_missing or 'none'}; APA present: "
+          f"{('APA', '2026-10-09') in _all} — a partial batch is a "
           "half-written ledger, which must fail rather than skip")
     raise SystemExit(1)
 
@@ -119,10 +127,10 @@ for t, (ed, sh, e, st, fill, usd, R, tc, td, no, gap) in BATCH.items():
           and abs(c["realized_usd"] - usd) < 0.005
           and abs(c["realized_r"] - round(usd / risk, 4)) < 0.0001
           and abs(c["realized_r"] - R) < 0.0001)
-    check(f"{t}: the exit date is NULL and the reason is DECLARED",
-          c["exit_date"] is None
-          and isinstance(c.get("exit_date_pending"), str)
-          and c["exit_date_pending"].strip() != "")
+    check(f"{t}: the exit date is the broker's {EXIT_DATE[t]} and the "
+          "pending marker is gone",
+          c["exit_date"] == EXIT_DATE[t] and "exit_date_pending" not in c
+          and f"THE EXIT DATE IS {EXIT_DATE[t]}" in c["note"])
     check(f"{t}: the trigger date {td} was NOT written as the exit date",
           c["exit_date"] != td and td in c["note"] and str(tc) in c["note"])
     # BOTH LEGS, because the delay never needed the fill date either. An
@@ -188,8 +196,9 @@ check("and no row still asserts the displaced CFG record in the present "
 print("\n(2) attribution, per name, and the override tally")
 for t, (ed, *_rest) in BATCH.items():
     c = _clsd[(t, ed)]
-    check(f"{t} is system_stop with a parseable ZERO",
-          c["exit_reason"] == "system_stop" and override_count(c["overrides"]) == 0)
+    want = ("discretionary", 1) if t in WITHDRAWN else ("system_stop", 0)
+    check(f"{t} is {want[0]} counting {want[1]}",
+          (c["exit_reason"], override_count(c["overrides"])) == want)
 for t, held_on in WITHDRAWN.items():
     c = _clsd[(t, BATCH[t][0])]
     # CASE-INSENSITIVE ON THE PHRASE, EXACT ON THE DATES. An earlier
@@ -200,30 +209,36 @@ for t, held_on in WITHDRAWN.items():
     # this pin is for.
     _n = c["note"]
     _nl = _n.lower()
-    check(f"{t} returned to HELD on {held_on} — the conditional is RECORDED",
+    check(f"{t} returned to HELD on {held_on}, was sold after it, and says so",
+          held_on < c["exit_date"] == "2026-10-22"
+          and held_on in c["overrides"] and
           held_on in _n and "2026-10-22" in _n
           and "discretionary" in _nl and "one override" in _nl
           and "HPQ" in _n and "override tally" in _nl,
-          "a fill dated while the ladder read HELD makes this an override; "
-          "the row says so rather than absorbing it")
-check("the override tally over the WHOLE ledger is still THREE",
-      sum(override_count(c["overrides"]) or 0 for c in now["closed"]) == 3,
-      "DNTH, OXY, HPQ")
+          "a fill dated while the ladder read HELD makes this an override")
+_tally = [(c["ticker"], c["entry_date"]) for c in now["closed"]
+          if override_count(c["overrides"])]
+check("the first FIVE overrides are DNTH, OXY, HPQ, ZBRA, FFIV",
+      {("DNTH", "2026-08-17"), ("OXY", "2026-09-03"), ("HPQ", "2026-09-03"),
+       ("ZBRA", "2026-09-28"), ("FFIV", "2026-10-01")}
+      == {k for k in _tally if k[1] <= "2026-10-09"}, str(_tally))
 check("every closed row's attribution parses to a count",
       all(override_count(c["overrides"]) is not None for c in now["closed"]),
       "an uncountable attribution scores an operator decision as doctrine")
 
 print("\n(3) APA — the entry that was ten sessions late")
 ed, sh, e, st, risk, posn = APA
-h = _held[("APA", ed)]
+h = _all[("APA", ed)]
 check(f"APA {sh} @ {e} stop {st} -> risk ${risk:,.2f}",
       (h["shares"], h["entry_price"], h["entry_stop"]) == (sh, e, st)
       and abs(sh * (e - st) - risk) < 0.005
       and abs(sh * e - posn) < 0.005)
-check("APA carries the holding key order and stop_on_entry",
-      list(h) == ["ticker", "shares", "entry_price", "entry_date",
-                  "stop_on_entry", "entry_stop", "note"]
-      and h["stop_on_entry"] == "sma20_close", str(list(h)))
+check("APA sits in exactly one array, with the holding shape if still held",
+      (("APA", ed) in _held) != (("APA", ed) in _clsd)
+      and (("APA", ed) in _clsd
+           or (list(h) == ["ticker", "shares", "entry_price", "entry_date",
+                           "stop_on_entry", "entry_stop", "note"]
+               and h["stop_on_entry"] == "sma20_close")), str(list(h)))
 check("APA's note records the as-of trap that would have moved the stop",
       "43.7202" in h["note"] and "2026-10-22" in h["note"]
       and "43.9415" in h["note"],
@@ -235,12 +250,12 @@ check("APA's note records row 2 flooring the line, with both forms",
       "rounded 46.76 = 1.8010xATR is OVER the guard; floored 46.75 is not")
 
 print("\n(4) the book after the write")
-check("exactly four holdings, and they are WAT NTAP CRL APA",
-      {h["ticker"] for h in now["holdings"]} == set(BOOK_AFTER)
-      and len(now["holdings"]) == 4,
-      str(sorted(h["ticker"] for h in now["holdings"])))
-check("none of the nine is still held",
-      not ({t for t in BATCH} & {h["ticker"] for h in now["holdings"]}))
+# Asserted on the four KEYS, not on the live book's size: all four have
+# since closed, and a book-size pin rots at every fill.
+check("WAT NTAP CRL APA are each in exactly one array, never lost or copied",
+      all(((t, d) in _held) != ((t, d) in _clsd)
+          for t, d in BOOK_AFTER.items()))
+check("none of the nine rows is still held", not (KEYS & set(_held)))
 check("every one of the nine is in closed[] at its own entry_date",
       all(k in _clsd for k in KEYS))
 
@@ -249,10 +264,22 @@ check("validate_ledger passes on the ledger as written",
       raises(lambda: validate_ledger(now)) is None)
 
 
+def _pend(d):
+    """Put ANET back into the undated state the law exists for."""
+    for c in d["closed"]:
+        if (c["ticker"], c["entry_date"]) == ("ANET", "2026-09-21"):
+            c["exit_date"], c["exit_date_pending"] = None, "fixture: undated"
+    return d
+
+
 def _mutate(fn):
-    d = copy.deepcopy(now)
+    d = _pend(copy.deepcopy(now))
     fn(d)
     return d
+
+
+check("a null exit_date WITH a declared reason is accepted",
+      raises(lambda: validate_ledger(_mutate(lambda d: None))) is None)
 
 
 def _drop_pending(d):
@@ -297,12 +324,13 @@ check("bug reintroduced: re-entering a ticker that has a PENDING close "
       f"raised: {str(_re)[:90]}")
 
 
-def _trigger_as_exit(d):
+def _date_it(d):
     for c in d["closed"]:
         if c["ticker"] == "ANET" and c["exit_date"] is None:
-            c["exit_date"] = "2026-10-13"       # its TRIGGER date
+            c["exit_date"] = "2026-10-14"
+            del c["exit_date_pending"]
 check("a dated close still validates, so the law permits dating it later",
-      raises(lambda: validate_ledger(_mutate(_trigger_as_exit))) is None,
+      raises(lambda: validate_ledger(_mutate(_date_it))) is None,
       "the pending marker is a waypoint, not a dead end")
 
 print("\n(6) add_entry refuses a re-entry while the close is pending")
@@ -313,7 +341,7 @@ print("\n(6) add_entry refuses a re-entry while the close is pending")
 _td = tempfile.mkdtemp(prefix="pending_pin_")
 tmp = os.path.join(_td, "positions.json")
 try:
-    json.dump(now, open(tmp, "w"), indent=2)
+    json.dump(_pend(copy.deepcopy(now)), open(tmp, "w"), indent=2)
     r = subprocess.run([sys.executable,
                         os.path.join(REPO, "scripts", "add_entry.py"),
                         "--ticker", "ANET", "--shares", "1",

@@ -385,11 +385,14 @@ check("none of the three carries an override any more",
 # THE TALLY, which the reversal moved from four to three
 tally = [(c["ticker"], c["exit_reason"]) for c in now["closed"]
          if override_count(c["overrides"])]
-check("the book's override tally is THREE — DNTH, OXY, HPQ",
-      [t for t, _ in tally] == ["DNTH", "OXY", "HPQ"], str(tally))
-check("and HPQ is the only discretionary row",
+# and which the broker's dates moved to FIVE on 2026-12-28: ZBRA and FFIV
+# were both sold while the ladder read HELD, HPQ's shape.
+check("the book's override tally is FIVE — DNTH, OXY, HPQ, ZBRA, FFIV",
+      [t for t, _ in tally] == ["DNTH", "OXY", "HPQ", "ZBRA", "FFIV"],
+      str(tally))
+check("and HPQ, ZBRA and FFIV are the only discretionary rows",
       [c["ticker"] for c in now["closed"]
-       if c["exit_reason"] == "discretionary"] == ["HPQ"])
+       if c["exit_reason"] == "discretionary"] == ["HPQ", "ZBRA", "FFIV"])
 check("GEN is now IN the system-stop census", "GEN" in
       [c["ticker"] for c in now["closed"] if c["exit_reason"] == "system_stop"])
 

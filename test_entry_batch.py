@@ -171,7 +171,14 @@ def run_add(tmp, extra):
 with tempfile.TemporaryDirectory() as d:
     tmp = os.path.join(d, "positions.json")
     shutil.copy(LEDGER, tmp)
-    held = json.load(open(tmp))["holdings"][0]
+    _d = json.load(open(tmp))
+    if not _d["holdings"]:      # a flat book still has to test the refusal
+        _d["holdings"] = [
+                {"ticker": "ZZFLAT", "shares": 10, "entry_price": 50.0,
+                 "entry_date": "2026-01-05", "stop_on_entry": "sma20_close",
+                 "entry_stop": 45.0, "note": "fixture: the live book is flat"}]
+        json.dump(_d, open(tmp, "w"), indent=2)
+    held = _d["holdings"][0]
     r = run_add(tmp, ["--ticker", held["ticker"], "--shares", "1",
                       "--entry-price", str(held["entry_price"]),
                       "--entry-date", held["entry_date"],
@@ -426,6 +433,9 @@ EXITS = {
 #  the open of the session AFTER each name's OWN trigger — STX's trigger
 #  was the 10-02 close and 10-03/10-04 were the weekend, so its doctrine
 #  fill is the 10-05 open; MCHP's trigger was the 10-08 close.
+# STX's date was corrected 10-09 -> 10-08 from the broker's history on
+# 2026-12-28. Every other figure here is unchanged by it.
+EXIT_DATE = {"STX": "2026-10-08", "MCHP": "2026-10-09"}
 DOCTRINE_OPEN = {"STX": (876.00, "2026-10-05"), "MCHP": (76.30, "2026-10-09")}
 for t, (sh, fill, usd, r, tclose, gap, delay) in EXITS.items():
     row = _clsd.get((t, "2026-10-01"))
@@ -436,7 +446,7 @@ for t, (sh, fill, usd, r, tclose, gap, delay) in EXITS.items():
     risk = sh * (row["entry_price"] - row["entry_stop"])
     check(f"{t}: {sh} @ {fill} -> realised ${usd:,.2f} = {r}R, recomputed",
           row["shares"] == sh and row["exit_fill"] == fill
-          and row["exit_date"] == "2026-10-09"
+          and row["exit_date"] == EXIT_DATE[t]
           and abs(row["realized_usd"] - sh * (fill - row["entry_price"])) < 0.005
           and abs(row["realized_usd"] - usd) < 0.005
           and abs(row["realized_r"] - usd / risk) < 0.0001

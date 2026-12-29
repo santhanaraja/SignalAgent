@@ -52,12 +52,33 @@ def test_committed_file_obeys_the_laws():
           f"present ({len(doc['closed'])} entries), all laws hold: OK")
 
 
+# WHEN THE BOOK IS FLAT (2026-12-28 is the first time since these pins were
+# written) there is no live holding to drive, and holdings[0] crashed every
+# check below it. The laws still need testing, so a synthetic row stands in.
+FLAT_FIXTURE = {"ticker": "ZZFLAT", "shares": 10, "entry_price": 50.0,
+                 "entry_date": "2026-01-05", "stop_on_entry": "sma20_close",
+                 "entry_stop": 45.0, "note": "fixture: the live book is flat"}
+
+
+def _with_a_holding(doc):
+    if not doc["holdings"]:
+        doc["holdings"] = [copy.deepcopy(FLAT_FIXTURE)]
+    return doc
+
+
+def _copy_book(dst):
+    with open(POSITIONS) as f:
+        doc = _with_a_holding(json.load(f))
+    with open(dst, "w") as f:
+        json.dump(doc, f, indent=2)
+
+
 def _fixture_holding(path=None):
     """The pin must not name a ticker: holdings turn over, and hard-coding
     one makes the pin rot the day that position closes (HPQ closed
     2026-08-25 and took this pin with it). Drive whatever is live."""
     with open(path or POSITIONS) as f:
-        doc = json.load(f)
+        doc = _with_a_holding(json.load(f))
     h = doc["holdings"][0]
     assert h["entry_price"] > h["entry_stop"], "fixture holding has no R"
     return h
@@ -94,7 +115,7 @@ def _run_close(tmp, extra=()):
 def test_the_move_is_atomic_and_lossless():
     with tempfile.TemporaryDirectory() as d:
         tmp = os.path.join(d, "positions.json")
-        shutil.copy(POSITIONS, tmp)
+        _copy_book(tmp)
         before = json.load(open(tmp))
         h = _fixture_holding(tmp)
         r = _run_close(tmp)
@@ -128,7 +149,7 @@ def test_the_move_is_atomic_and_lossless():
 
 def test_the_failures_fail():
     with open(POSITIONS) as f:
-        doc = json.load(f)
+        doc = _with_a_holding(json.load(f))
     _h = doc["holdings"][0]
     # DERIVED, NOT HARD-CODED — same rot as _run_close had: this fixture
     # takes its entry_date from whatever is live and paired it with a
@@ -267,7 +288,7 @@ def test_the_real_cli_refuses_a_misattributed_override():
     against a temp copy, and the live file is never touched."""
     with tempfile.TemporaryDirectory() as d:
         tmp = os.path.join(d, "positions.json")
-        shutil.copy(POSITIONS, tmp)
+        _copy_book(tmp)
         before = open(tmp).read()
         r = _run_close(tmp, ("--exit-reason", "system_stop_modified",
                              "--overrides", "NONE — the system's call"))
