@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T01:30:47.446665+00:00",
+  "generated_at": "2027-01-01T20:40:28.061784+00:00",
   "scorer_version": "score_stock_v2",
   "schema": "regime-b-chassis",
   "framework_version": "1.0",
@@ -15,11 +15,11 @@
       "regime": "Caution",
       "exposure_ceiling_pct": 25.0,
       "trend_in": false,
-      "trend_pct": -0.6,
+      "trend_pct": -1.48,
       "throttles": {
         "vix": {
           "firing": false,
-          "value": 15.66,
+          "value": 16.06,
           "cut": 22.0
         },
         "hy": {
@@ -30,7 +30,7 @@
         },
         "breadth": {
           "firing": true,
-          "value": -0.85,
+          "value": -0.92,
           "cut": -0.5
         }
       },
@@ -44,8 +44,8 @@
       "replay": {
         "days_used": 60,
         "window": 60,
-        "start": "2026-10-06",
-        "end": "2026-12-30"
+        "start": "2026-10-07",
+        "end": "2026-12-31"
       },
       "hy_basis": "fred_oas_pctile",
       "hy_pctile": 70.0,
@@ -54,9 +54,9 @@
     },
     "gauges": {
       "vix_5d_avg": {
-        "value": 16.06,
+        "value": 16.64,
         "signal": "risk_on",
-        "detail": "VIX 5d avg 16.1 (spot 17.7)",
+        "detail": "VIX 5d avg 16.6 (spot 17.7)",
         "spot": 17.69
       },
       "hy_spread": {
@@ -67,9 +67,10 @@
         "date": "2026-12-30"
       },
       "breadth": {
-        "value": null,
-        "signal": "unavailable",
-        "detail": "Breadth ratio computed non-finite value"
+        "value": -0.88,
+        "signal": "risk_off",
+        "detail": "RSP/SPY ratio change: -0.88% (20d) \u2014 breadth narrowing",
+        "source": "RSP/SPY fallback"
       }
     },
     "backdrop_gate": {
@@ -78,10 +79,10 @@
       "open": false,
       "capped": false,
       "reason": "below_200dma",
-      "value": null,
-      "detail": "SPY/200DMA computed non-finite value",
-      "price": null,
-      "ma200": null
+      "value": -1.53,
+      "detail": "SPY $723.41 vs 200DMA $734.64 (-1.5%)",
+      "price": 723.41,
+      "ma200": 734.64
     },
     "macro_inputs": {
       "yield_curve": {
@@ -100,8 +101,8 @@
     },
     "risk_on_count": 1,
     "caution_count": 1,
-    "risk_off_count": 0,
-    "unavailable_count": 1,
+    "risk_off_count": 1,
+    "unavailable_count": 0,
     "regime_change_pending": false,
     "consecutive_weeks_at_state": 2,
     "confirmations_needed": 2,
@@ -284,7 +285,7 @@
       "sector": "Health Care",
       "tickers": 5,
       "weeks_in_universe": 11,
-      "breaker_status": "degraded",
+      "breaker_status": "warning",
       "breaker_checks_expected": [
         "avg_ytd_negative",
         "group_avg_rsi_below_40",
@@ -356,7 +357,7 @@
       "sector": "Industrials",
       "tickers": 1,
       "weeks_in_universe": 11,
-      "breaker_status": "degraded",
+      "breaker_status": "warning",
       "breaker_checks_expected": [
         "avg_ytd_negative",
         "group_avg_rsi_below_40",
@@ -380,7 +381,7 @@
       "sector": "Health Care",
       "tickers": 4,
       "weeks_in_universe": 1,
-      "breaker_status": "degraded",
+      "breaker_status": "warning",
       "breaker_checks_expected": [
         "avg_ytd_negative",
         "group_avg_rsi_below_40",
@@ -428,7 +429,7 @@
       "sector": "Information Technology",
       "tickers": 2,
       "weeks_in_universe": 4,
-      "breaker_status": "degraded",
+      "breaker_status": "warning",
       "breaker_checks_expected": [
         "avg_ytd_negative",
         "group_avg_rsi_below_40",
@@ -470,17 +471,109 @@
     }
   ],
   "position_signals": {
-    "generated_at": "2027-01-01T01:30:47.445444+00:00",
+    "generated_at": "2027-01-01T20:40:28.060712+00:00",
     "account": "TOS",
     "schema_version": "1.2",
     "regime_state": "Caution",
     "tickers": {
       "MRNA": {
         "state": "RE_ENTRY_ARMING",
-        "insufficient_data": true,
-        "detail": "non-finite close/SMA in window",
-        "conditions": {},
-        "catchup_pending": "1 confirmed close(s) awaiting evaluable history",
+        "conditions": {
+          "1_trigger": {
+            "name": "trigger",
+            "met": true,
+            "detail": "close 255.01 above SMA20 244.33"
+          },
+          "2_confirmation": {
+            "name": "confirmation",
+            "met": true,
+            "detail": "close 255.01 > SMA20 + 0.5*ATR14 (253.74)",
+            "consecutive_closes_above": 3,
+            "atr14": 18.82
+          },
+          "3_regime_gate": {
+            "met": false,
+            "mode": "blocked",
+            "detail": "regime Caution \u2014 re-entry blocked",
+            "name": "regime_gate"
+          },
+          "4_slope": {
+            "name": "slope",
+            "met": true,
+            "detail": "SMA20 244.33 vs 5d ago 240.98 (flat/rising)"
+          },
+          "5_thesis": {
+            "name": "thesis",
+            "met": true,
+            "detail": "group 'Biotechnology' in universe (top-15)"
+          }
+        },
+        "conditions_met": 4,
+        "all_conditions_met": false,
+        "extension_pct": 4.37,
+        "extension_atr": 0.57,
+        "close": 255.01,
+        "sma5": 250.31,
+        "sma10": 248.15,
+        "sma20": 244.33,
+        "assess_inputs": {
+          "close": 255.00999450683594,
+          "sma20": 244.3322509765625,
+          "sma20_5d_ago": 240.9777503967285,
+          "atr14": 18.817711966378347,
+          "consecutive_closes_above": 3,
+          "regime_state": "Caution",
+          "group_in_universe": true,
+          "kind": "watching"
+        },
+        "grade": {
+          "grade": "C",
+          "rows": {
+            "1_conditions": {
+              "met": false,
+              "detail": "five mechanical conditions not met"
+            },
+            "2_extension": {
+              "met": true,
+              "detail": "extension 0.5674304904523665\u00d7ATR <= 1.8\u00d7"
+            },
+            "3_approach": {
+              "met": true,
+              "detail": "close 255.01 > SMA5 250.31 with up-close off the low"
+            },
+            "4_rsi": {
+              "met": true,
+              "detail": "RSI 57 in [45, 70]"
+            },
+            "5_score": {
+              "met": true,
+              "detail": "score 76 >= 75"
+            },
+            "6_breaker": {
+              "met": false,
+              "detail": "group breaker degraded"
+            },
+            "7_runway": {
+              "met": true,
+              "detail": "30 sessions before the print (\u2265 15)"
+            }
+          },
+          "failing": [
+            "1_conditions",
+            "6_breaker"
+          ],
+          "reasons": "five mechanical conditions not met; group breaker degraded"
+        },
+        "grade_inputs": {
+          "sma5": 250.31400146484376,
+          "up_close_since_swing_low": true,
+          "rsi14": 56.84161906278601,
+          "quality_score": 76,
+          "ytd_basis": "no_current_year_bars",
+          "score_waived": false,
+          "breaker_status": "degraded",
+          "runway_sessions": 30
+        },
         "ticker": "MRNA",
         "kind": "watching",
         "theme": "Biotech",
@@ -488,15 +581,111 @@
         "weeks_in_universe": 12,
         "note": "theme momentum leader +158% YTD; dashboard score 55, outranked",
         "next_earnings_date": "2027-02-12",
-        "days_to_earnings": 43,
-        "state_carried": "no evaluable data this run \u2014 showing the state from the last confirmed close (RE_ENTRY_ARMING)"
+        "days_to_earnings": 42
       },
       "CFG": {
         "state": "WATCHING",
-        "insufficient_data": true,
-        "detail": "non-finite close/SMA in window",
-        "conditions": {},
-        "catchup_pending": "1 confirmed close(s) awaiting evaluable history",
+        "conditions": {
+          "1_trigger": {
+            "name": "trigger",
+            "met": false,
+            "detail": "close 54.69 below SMA20 55.79"
+          },
+          "2_confirmation": {
+            "name": "confirmation",
+            "met": false,
+            "detail": "0/2 consecutive closes above SMA20",
+            "consecutive_closes_above": 0,
+            "atr14": 0.92
+          },
+          "3_regime_gate": {
+            "met": false,
+            "mode": "blocked",
+            "detail": "regime Caution \u2014 re-entry blocked",
+            "name": "regime_gate"
+          },
+          "4_slope": {
+            "name": "slope",
+            "met": false,
+            "detail": "SMA20 55.79 vs 5d ago 57.39 (falling)"
+          },
+          "5_thesis": {
+            "name": "thesis",
+            "met": false,
+            "detail": "group 'Regional Banks' not in current universe (top-15)"
+          }
+        },
+        "conditions_met": 0,
+        "all_conditions_met": false,
+        "extension_pct": -1.97,
+        "extension_atr": -1.19,
+        "distance_to_sma20_pct": -1.97,
+        "close": 54.69,
+        "sma5": 55.43,
+        "sma10": 55.14,
+        "sma20": 55.79,
+        "assess_inputs": {
+          "close": 54.689998626708984,
+          "sma20": 55.78999977111816,
+          "sma20_5d_ago": 57.38799991607666,
+          "atr14": 0.9232145036969867,
+          "consecutive_closes_above": 0,
+          "regime_state": "Caution",
+          "group_in_universe": false,
+          "kind": "watching"
+        },
+        "grade": {
+          "grade": "C",
+          "rows": {
+            "1_conditions": {
+              "met": false,
+              "detail": "five mechanical conditions not met"
+            },
+            "2_extension": {
+              "met": true,
+              "detail": "extension -1.1914903199681688\u00d7ATR <= 1.8\u00d7"
+            },
+            "3_approach": {
+              "met": false,
+              "detail": "close 54.69 below SMA5 55.43 \u2014 arriving from above"
+            },
+            "4_rsi": {
+              "met": false,
+              "detail": "RSI 35 outside [45, 70]"
+            },
+            "5_score": {
+              "met": false,
+              "detail": "score 45 < 75"
+            },
+            "6_breaker": {
+              "met": false,
+              "detail": "group breaker unknown (no group data)"
+            },
+            "7_runway": {
+              "met": false,
+              "detail": "10 sessions before the print (< 15)"
+            }
+          },
+          "failing": [
+            "1_conditions",
+            "3_approach",
+            "4_rsi",
+            "5_score",
+            "6_breaker",
+            "7_runway"
+          ],
+          "reasons": "five mechanical conditions not met; close 54.69 below SMA5 55.43 \u2014 arriving from above; RSI 35 outside [45, 70]; score 45 < 75; group breaker unknown (no group data); 10 sessions before the print (< 15)"
+        },
+        "grade_inputs": {
+          "sma5": 55.433999633789064,
+          "up_close_since_swing_low": true,
+          "rsi14": 35.35459333400219,
+          "quality_score": 45,
+          "ytd_basis": "no_current_year_bars",
+          "score_waived": false,
+          "breaker_status": null,
+          "runway_sessions": 10
+        },
         "ticker": "CFG",
         "kind": "watching",
         "theme": null,
@@ -504,16 +693,107 @@
         "weeks_in_universe": null,
         "note": "added 2026-07-19 via +watch (D-017 candidate, graded A+) \u2014 Regional Banks (breaker clear), score 81 BUY NOW, +2.7% vs SMA20, RSI 61 at add",
         "next_earnings_date": "2027-01-15",
-        "days_to_earnings": 15,
-        "state_carried": "no evaluable data this run \u2014 showing the state from the last confirmed close (WATCHING)"
+        "days_to_earnings": 14
       },
       "CRWD": {
         "state": "RE_ENTRY_ARMING",
-        "insufficient_data": true,
-        "detail": "non-finite close/SMA in window",
-        "conditions": {},
-        "render_note": "re-render verdict RE_ENTRY_READY differs from the committed RE_ENTRY_ARMING on a byte-identical last bar (regime/universe/config moved) \u2014 the next confirmed close decides (D-018)",
-        "catchup_pending": "1 confirmed close(s) awaiting evaluable history",
+        "conditions": {
+          "1_trigger": {
+            "name": "trigger",
+            "met": true,
+            "detail": "close 269.57 above SMA20 251.74"
+          },
+          "2_confirmation": {
+            "name": "confirmation",
+            "met": true,
+            "detail": "close 269.57 > SMA20 + 0.5*ATR14 (257.35)",
+            "consecutive_closes_above": 10,
+            "atr14": 11.22
+          },
+          "3_regime_gate": {
+            "met": false,
+            "mode": "blocked",
+            "detail": "regime Caution \u2014 re-entry blocked",
+            "name": "regime_gate"
+          },
+          "4_slope": {
+            "name": "slope",
+            "met": true,
+            "detail": "SMA20 251.74 vs 5d ago 242.25 (flat/rising)"
+          },
+          "5_thesis": {
+            "name": "thesis",
+            "met": true,
+            "detail": "group 'Systems Software' in universe (top-15)"
+          }
+        },
+        "conditions_met": 4,
+        "all_conditions_met": false,
+        "extension_pct": 7.08,
+        "extension_atr": 1.59,
+        "close": 269.57,
+        "sma5": 264.74,
+        "sma10": 258.66,
+        "sma20": 251.74,
+        "assess_inputs": {
+          "close": 269.57000732421875,
+          "sma20": 251.74000244140626,
+          "sma20_5d_ago": 242.25200119018555,
+          "atr14": 11.22449711390904,
+          "consecutive_closes_above": 10,
+          "regime_state": "Caution",
+          "group_in_universe": true,
+          "kind": "watching"
+        },
+        "grade": {
+          "grade": "C",
+          "rows": {
+            "1_conditions": {
+              "met": false,
+              "detail": "five mechanical conditions not met"
+            },
+            "2_extension": {
+              "met": true,
+              "detail": "extension 1.5884903084627384\u00d7ATR <= 1.8\u00d7"
+            },
+            "3_approach": {
+              "met": true,
+              "detail": "close 269.57 > SMA5 264.74 with up-close off the low"
+            },
+            "4_rsi": {
+              "met": true,
+              "detail": "RSI 62 in [45, 70]"
+            },
+            "5_score": {
+              "met": false,
+              "detail": "score 62 < 75"
+            },
+            "6_breaker": {
+              "met": false,
+              "detail": "group breaker degraded"
+            },
+            "7_runway": {
+              "met": true,
+              "detail": "42 sessions before the print (\u2265 15)"
+            }
+          },
+          "failing": [
+            "1_conditions",
+            "5_score",
+            "6_breaker"
+          ],
+          "reasons": "five mechanical conditions not met; score 62 < 75; group breaker degraded"
+        },
+        "grade_inputs": {
+          "sma5": 264.74400634765624,
+          "up_close_since_swing_low": true,
+          "rsi14": 62.30310877278115,
+          "quality_score": 62,
+          "ytd_basis": "no_current_year_bars",
+          "score_waived": false,
+          "breaker_status": "degraded",
+          "runway_sessions": 42
+        },
         "ticker": "CRWD",
         "kind": "watching",
         "theme": null,
@@ -521,8 +801,7 @@
         "weeks_in_universe": 1,
         "note": "CRWD's 2026-07-20..2026-07-23 trade is in closed[] (CRWD, entry_date 2026-07-20); that row is the record and this one is not. The name stays here on the reclaim watch. Summary only: 24 sh, -$164.35 = -0.5906R at an effective exit of 193.2521 after an oversell the operator reversed; the first fill was 189.085 (-$264.36 = -0.9501R). Overrides ZERO.",
         "next_earnings_date": "2027-03-02",
-        "days_to_earnings": 61,
-        "state_carried": "no evaluable data this run \u2014 showing the state from the last confirmed close (RE_ENTRY_ARMING)"
+        "days_to_earnings": 60
       }
     },
     "transitions": [],
@@ -852,5 +1131,697 @@
     "R25": "Don't add to position because it's working. Add only on pullbacks per pre-committed plan.",
     "R26": "No margin leverage on aggressive options trades.",
     "R27": "Flexibility means switching themes by rules, not by feel."
+  },
+  "candidate_grades": {
+    "MPC": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; score 53 < 75",
+      "failing": [
+        "1_conditions",
+        "5_score"
+      ],
+      "group": "Oil & Gas Refining & Marketing"
+    },
+    "PSX": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 1.9070977364345825\u00d7ATR > 1.8\u00d7; score 54 < 75",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "5_score"
+      ],
+      "group": "Oil & Gas Refining & Marketing"
+    },
+    "VLO": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 2.2101395900576546\u00d7ATR > 1.8\u00d7; score 57 < 75",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "5_score"
+      ],
+      "group": "Oil & Gas Refining & Marketing"
+    },
+    "WDC": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 346.05 below SMA5 353.60 \u2014 arriving from above; score 68 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Technology Hardware, Storage & Peripherals"
+    },
+    "HPQ": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 31.83 below SMA5 32.43 \u2014 arriving from above; score 68 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Technology Hardware, Storage & Peripherals"
+    },
+    "DELL": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 357.60 below SMA5 360.30 \u2014 arriving from above; score 48 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Technology Hardware, Storage & Peripherals"
+    },
+    "HPE": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 48.69 below SMA5 49.61 \u2014 arriving from above; score 60 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Technology Hardware, Storage & Peripherals"
+    },
+    "AAPL": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 337.33 below SMA5 342.03 \u2014 arriving from above; RSI 44 outside [45, 70]; score 40 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Technology Hardware, Storage & Peripherals"
+    },
+    "P": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 1.9066380831755958\u00d7ATR > 1.8\u00d7; close 136.02 below SMA5 137.86 \u2014 arriving from above; score 62 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Technology Hardware, Storage & Peripherals"
+    },
+    "STX": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 599.93 below SMA5 603.36 \u2014 arriving from above; score 71 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Technology Hardware, Storage & Peripherals"
+    },
+    "ANET": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 1.813418309179816\u00d7ATR > 1.8\u00d7; close 228.02 below SMA5 232.64 \u2014 arriving from above; score 62 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Communications Equipment"
+    },
+    "FFIV": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 2.0761870868232446\u00d7ATR > 1.8\u00d7; RSI 73 outside [45, 70]; score 57 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Communications Equipment"
+    },
+    "CSCO": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 2.3863934521105996\u00d7ATR > 1.8\u00d7; close 134.31 below SMA5 134.41 \u2014 arriving from above; RSI 71 outside [45, 70]; score 57 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "3_approach",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Communications Equipment"
+    },
+    "LITE": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 605.44 below SMA5 623.73 \u2014 arriving from above; score 43 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Communications Equipment"
+    },
+    "MSI": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 565.59 below SMA5 570.29 \u2014 arriving from above; score 41 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Communications Equipment"
+    },
+    "CIEN": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 254.40 below SMA5 262.83 \u2014 arriving from above; RSI 43 outside [45, 70]; score 19 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Communications Equipment"
+    },
+    "TRGP": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 311.31 below SMA5 316.45 \u2014 arriving from above; score 71 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Oil & Gas Storage & Transportation"
+    },
+    "OKE": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 92.98 below SMA5 94.55 \u2014 arriving from above; score 71 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Oil & Gas Storage & Transportation"
+    },
+    "KMI": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 33.37 below SMA5 33.87 \u2014 arriving from above; score 71 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Oil & Gas Storage & Transportation"
+    },
+    "WMB": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 72.65 below SMA5 74.04 \u2014 arriving from above; score 68 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Oil & Gas Storage & Transportation"
+    },
+    "LNG": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 311.78 below SMA5 315.30 \u2014 arriving from above; score 39 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Oil & Gas Storage & Transportation"
+    },
+    "ABBV": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 290.78 below SMA5 292.73 \u2014 arriving from above; score 60 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Biotechnology"
+    },
+    "SYRE": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 98.44 below SMA5 101.63 \u2014 arriving from above; RSI 43 outside [45, 70]; score 30 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Biotechnology"
+    },
+    "AMGN": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 470.33 below SMA5 474.22 \u2014 arriving from above; score 39 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Biotechnology"
+    },
+    "TGTX": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; score 44 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Biotechnology"
+    },
+    "ROIV": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 42.75 below SMA5 43.10 \u2014 arriving from above; score 44 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Biotechnology"
+    },
+    "BIIB": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 302.69 below SMA5 304.20 \u2014 arriving from above; score 41 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Biotechnology"
+    },
+    "DOC": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 20.08 below SMA5 20.66 \u2014 arriving from above; score 63 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care REITs"
+    },
+    "VTR": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 89.39 below SMA5 91.26 \u2014 arriving from above; score 60 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care REITs"
+    },
+    "WELL": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 257.01 below SMA5 262.78 \u2014 arriving from above; score 71 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care REITs"
+    },
+    "VRSN": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 2.7242952588425267\u00d7ATR > 1.8\u00d7; score 62 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Internet Services & Infrastructure"
+    },
+    "AKAM": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; score 62 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Internet Services & Infrastructure"
+    },
+    "GDDY": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; score 65 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Internet Services & Infrastructure"
+    },
+    "DVA": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 160.98 below SMA5 163.35 \u2014 arriving from above; RSI 45 outside [45, 70]; score 40 < 75; group breaker warning",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care Services"
+    },
+    "LH": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 381.20 below SMA5 382.18 \u2014 arriving from above; score 47 < 75; group breaker warning",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care Services"
+    },
+    "DGX": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; score 46 < 75; group breaker warning",
+      "failing": [
+        "1_conditions",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care Services"
+    },
+    "CI": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 264.13 below SMA5 264.99 \u2014 arriving from above; score 48 < 75; group breaker warning",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care Services"
+    },
+    "CVS": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 79.63 below SMA5 80.03 \u2014 arriving from above; RSI 43 outside [45, 70]; score 40 < 75; group breaker warning",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care Services"
+    },
+    "JBL": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 286.92 below SMA5 295.13 \u2014 arriving from above; score 68 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Electronic Manufacturing Services"
+    },
+    "FLEX": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 85.97 below SMA5 86.00 \u2014 arriving from above; score 71 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Electronic Manufacturing Services"
+    },
+    "TEL": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 211.10 below SMA5 217.76 \u2014 arriving from above; score 40 < 75; group breaker degraded; 13 sessions before the print (< 15)",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker",
+        "7_runway"
+      ],
+      "group": "Electronic Manufacturing Services"
+    },
+    "CAH": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 2.191028491429797\u00d7ATR > 1.8\u00d7; score 62 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care Distributors"
+    },
+    "MCK": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 1093.00 below SMA5 1099.29 \u2014 arriving from above; score 68 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care Distributors"
+    },
+    "HSIC": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 83.75 below SMA5 85.26 \u2014 arriving from above; RSI 43 outside [45, 70]; score 19 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care Distributors"
+    },
+    "COR": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 363.84 below SMA5 365.00 \u2014 arriving from above; score 68 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Health Care Distributors"
+    },
+    "URI": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 1090.22 below SMA5 1123.67 \u2014 arriving from above; score 48 < 75; group breaker warning",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Trading Companies & Distributors"
+    },
+    "HUM": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 439.60 below SMA5 440.47 \u2014 arriving from above; score 68 < 75; group breaker warning",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Managed Health Care"
+    },
+    "CNC": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 64.34 below SMA5 64.49 \u2014 arriving from above; score 48 < 75; group breaker warning",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Managed Health Care"
+    },
+    "ELV": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 391.07 below SMA5 391.15 \u2014 arriving from above; score 48 < 75; group breaker warning",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Managed Health Care"
+    },
+    "UNH": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 350.10 below SMA5 351.80 \u2014 arriving from above; score 48 < 75; group breaker warning; 10 sessions before the print (< 15)",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker",
+        "7_runway"
+      ],
+      "group": "Managed Health Care"
+    },
+    "UPS": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 114.05 below SMA5 114.98 \u2014 arriving from above; score 68 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Air Freight & Logistics"
+    },
+    "FDX": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 308.42 below SMA5 312.36 \u2014 arriving from above; score 48 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Air Freight & Logistics"
+    },
+    "CHRW": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; score 67 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Air Freight & Logistics"
+    },
+    "EXPD": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 203.53 below SMA5 203.70 \u2014 arriving from above; score 68 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Air Freight & Logistics"
+    },
+    "KEYS": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 295.01 below SMA5 302.39 \u2014 arriving from above; RSI 44 outside [45, 70]; score 27 < 75; group breaker warning",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Electronic Equipment & Instruments"
+    },
+    "ZBRA": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 323.30 below SMA5 328.34 \u2014 arriving from above; score 48 < 75; group breaker warning",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Electronic Equipment & Instruments"
+    },
+    "NET": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 1.8536143527576643\u00d7ATR > 1.8\u00d7; score 62 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Systems Software"
+    },
+    "PANW": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 1.9212871594933056\u00d7ATR > 1.8\u00d7; RSI 71 outside [45, 70]; score 57 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Systems Software"
+    },
+    "FTNT": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 3.3214705425538376\u00d7ATR > 1.8\u00d7; RSI 76 outside [45, 70]; score 57 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Systems Software"
+    },
+    "GEN": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; extension 2.442121096860091\u00d7ATR > 1.8\u00d7; score 70 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "2_extension",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Systems Software"
+    },
+    "TWLO": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 174.38 below SMA5 175.47 \u2014 arriving from above; RSI 42 outside [45, 70]; score 40 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "4_rsi",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Systems Software"
+    },
+    "CRWV": {
+      "grade": "C",
+      "reasons": "five mechanical conditions not met; close 51.57 below SMA5 55.34 \u2014 arriving from above; score 60 < 75; group breaker degraded",
+      "failing": [
+        "1_conditions",
+        "3_approach",
+        "5_score",
+        "6_breaker"
+      ],
+      "group": "Systems Software"
+    }
   }
 }
